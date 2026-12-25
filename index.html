@@ -18,7 +18,6 @@
     .app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);box-shadow:0 0 32px rgba(44,33,25,.12);padding-bottom:calc(32px + env(safe-area-inset-bottom))}
     .hero{position:relative;width:100%;height:300px;overflow:hidden;background:var(--dk);border-radius:0 0 24px 24px;box-shadow:0 8px 20px rgba(44,33,25,.15)}
     .hero-img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 52%}
-    .hero-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-align:center;color:#F6F1EA;background:#5C4332;font-size:13px}
     .hero-scrim{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,21,14,.1) 0%,rgba(30,21,14,.04) 48%,rgba(28,19,12,.72) 100%);pointer-events:none}
     .hero-txt{position:absolute;left:20px;right:20px;bottom:18px;color:#FFF}
     .badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.07em;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);margin-bottom:7px}
@@ -63,8 +62,6 @@
     .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:15px}
     .card.walk-hl{background:#FBF7F1;border-color:#DEC8AE}
     .c-title{font-size:14px;font-weight:700;color:var(--dk);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;word-break:keep-all}
-    .sec-div{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ac);letter-spacing:.03em;padding:4px 2px 0}
-    .sec-div::after{content:"";flex:1;height:1px;background:var(--bd)}
     .tag-pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--ac-bg);color:var(--ac);white-space:nowrap;flex-shrink:0}
     .t-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .t-box{background:var(--ac-bg);border-radius:13px;padding:14px 10px;text-align:center}
@@ -85,18 +82,15 @@
     .w-val{font-size:14px;font-weight:700;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
     .w-val.kr-txt{font-family:inherit;font-size:13.5px;word-break:keep-all}
     .copy-btn{border:none;background:var(--dk);color:#FFF;font:600 12px/1 inherit;padding:9px 13px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-    .copy-btn.ok{background:#4E7A51}
     .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-    .map-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;border-radius:11px;text-decoration:none;font-size:13px;font-weight:700;color:#FFF;box-shadow:0 3px 10px rgba(44,33,25,.12);transition:transform .12s}
-    .map-btn:active{transform:scale(.97)}
+    .map-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 10px;border-radius:11px;text-decoration:none;font-size:13px;font-weight:700;color:#FFF;box-shadow:0 3px 10px rgba(44,33,25,.12)}
     .map-btn.naver{background:#03C75A}
     .map-btn.google{background:#4285F4}
     .map-badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.24);font-size:11px;font-weight:800;flex-shrink:0}
-    .action-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 16px;border-radius:13px;background:var(--ac);color:#FFF;text-decoration:none;font-size:14.5px;font-weight:700;margin-top:12px;box-shadow:0 4px 12px rgba(158,109,59,.25)}
-    .action-btn:active{transform:scale(.98)}
+    .action-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 16px;border-radius:13px;background:var(--ac);color:#FFF;text-decoration:none;font-size:14.5px;font-weight:700;margin-top:12px}
     .qr{margin-top:10px;padding:13px;border-radius:13px;background:#FFF;border:1px dashed #D3C3AF;text-align:center}
     .qr img{width:168px;height:168px;display:block;margin:0 auto 8px;border-radius:8px}
-    .qr p{font-size:12px;color:var(--mu);word-break:keep-all}
+    .qr p{font-size:12px;color:var(--mu)}
     .p3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .pb{border:1px solid var(--bd);background:#FAF6F0;border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;font-weight:600}
     .pb b{display:block;font-size:15px;color:var(--dk);margin-bottom:2px}
@@ -107,16 +101,15 @@
     .chk.done{background:#F1F6F1;border-color:#B9CEB9}
     .cbox{width:22px;height:22px;border-radius:7px;border:2px solid #BFB0A0;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#FFF;font-size:13px;font-weight:700}
     .chk.done .cbox{background:#4E7A51;border-color:#4E7A51}
-    .ctxt{font-size:14px;font-weight:500;word-break:keep-all}
+    .ctxt{font-size:14px;font-weight:500}
     .chk.done .ctxt{text-decoration:line-through;color:#6E7E6F}
     .pbar{height:7px;border-radius:99px;background:var(--soft);overflow:hidden;margin-bottom:10px}
     .pfill{height:100%;background:#4E7A51;transition:width .2s}
-    .rule{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--er-bg);border:1px solid var(--er-bd);color:var(--er);font-weight:600;font-size:14px;word-break:keep-all}
+    .rule{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--er-bg);border:1px solid var(--er-bd);color:var(--er);font-weight:600;font-size:14px}
     .r-ico{width:34px;height:34px;border-radius:50%;background:#FFF;border:1px solid var(--er-bd);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
     .fest-meta{font-size:12px;color:var(--mu);margin-bottom:6px;font-weight:600}
-    .fest-desc{font-size:13.5px;color:var(--tx);line-height:1.5;word-break:keep-all;white-space:pre-line}
-    .fest-img{width:100%;max-height:190px;object-fit:cover;border-radius:11px;margin-top:10px;display:block}
-    .fest-frame{width:100%;min-height:480px;border:1px solid var(--bd);border-radius:14px;background:#FFF}
+    .fest-desc{font-size:13.5px;color:var(--tx);line-height:1.5;white-space:pre-line}
+    .fest-frame{width:100%;height:540px;border:1px solid var(--bd);border-radius:14px;background:#FFF}
     .retry-btn{border:none;background:var(--dk);color:#FFF;font:600 12.5px/1 inherit;padding:9px 14px;border-radius:10px;cursor:pointer;margin-top:8px}
     .s-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:var(--card);flex-shrink:0}
     .nbtn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:600 13px/1 inherit;padding:12px 8px;border-radius:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -170,7 +163,7 @@
       </div>
       <div class="s-lang">
         <button type="button" class="active" data-lang="kr">한국어</button>
-        <button type="button" class="active" data-lang="en">EN</button>
+        <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="cn">简体</button>
         <button type="button" data-lang="tw">繁體</button>
         <button type="button" data-lang="jp">日本語</button>
@@ -198,21 +191,16 @@
     const GOOGLE_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("라온스테이 " + ADDR_JIBUN) + "&query_place_id=" + GOOGLE_PLACE_ID;
     const RESTAURANT_APP_URL = "https://laonstaykorea.github.io/restaurant/";
 
-    // Public 저장소 laonstaykorea/festival 에서 우선순위로 불러옵니다.
+    const FESTIVAL_REPO = "laonstaykorea/festival";
     const FESTIVAL_PAGES_URL = "https://laonstaykorea.github.io/festival/";
     const FESTIVAL_CANDIDATES = [
-      "https://raw.githubusercontent.com/laonstaykorea/festival/main/festivals.json",
-      "https://raw.githubusercontent.com/laonstaykorea/festival/main/festival.json",
-      "https://raw.githubusercontent.com/laonstaykorea/festival/main/festivals.md",
-      "https://raw.githubusercontent.com/laonstaykorea/festival/main/festival.md",
-      "https://raw.githubusercontent.com/laonstaykorea/festival/main/index.html"
+      "https://raw.githubusercontent.com/" + FESTIVAL_REPO + "/main/festivals.json",
+      "https://raw.githubusercontent.com/" + FESTIVAL_REPO + "/master/festivals.json",
+      "https://raw.githubusercontent.com/" + FESTIVAL_REPO + "/main/festival.json",
+      "https://raw.githubusercontent.com/" + FESTIVAL_REPO + "/main/festivals.md",
+      "https://raw.githubusercontent.com/" + FESTIVAL_REPO + "/main/index.html",
+      "https://raw.githubusercontent.com/" + FESTIVAL_REPO + "/master/index.html"
     ];
-
-    const DEFAULT_FESTIVALS = {
-      kr: [
-        { season: "봄", name: "부산진꽃축제 · 낙동강유채꽃축제", area: "부산시민공원 · 대저생태공원", desc: "laonstaykorea/festival 저장소의 파일이 연결되지 않아 기본 안내를 표시 중입니다." }
-      ]
-    };
 
     const ICONS = {
       checkin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v3M20 12v2"/></svg>',
@@ -233,19 +221,19 @@
     };
 
     const UI = {
-      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",copied:"복사됨",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료",loading:"festival 저장소에서 내용을 불러오는 중...",retry:"다시 불러오기"},
-      en:{title:"LAONSTAY Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",copied:"Copied",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done",loading:"Loading from festival repo...",retry:"Retry"},
-      cn:{title:"LAONSTAY 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",copied:"已复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成",loading:"正在从 festival 仓库加载...",retry:"重试"},
-      tw:{title:"LAONSTAY 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",copied:"已複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成",loading:"正在從 festival 儲存庫載入...",retry:"重試"},
-      jp:{title:"LAONSTAY 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",copied:"完了",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了",loading:"festival リポジトリから読み込み中...",retry:"再試行"}
+      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료",loading:"festival 저장소를 연결하는 중...",retry:"다시 시도"},
+      en:{title:"LAONSTAY Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done",loading:"Connecting to festival repository...",retry:"Retry"},
+      cn:{title:"LAONSTAY 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成",loading:"正在连接 festival 仓库...",retry:"重试"},
+      tw:{title:"LAONSTAY 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成",loading:"正在連接 festival 儲存庫...",retry:"重試"},
+      jp:{title:"LAONSTAY 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了",loading:"festival リポジトリに接続中...",retry:"再試行"}
     };
 
     const ITEMS = [
       { num:"01",icon:"checkin",label:{kr:"체크인·아웃",en:"Check-in/Out",cn:"入退房",tw:"入住·退房",jp:"入退室"},title:{kr:"체크인 & 체크아웃",en:"Check-in & Check-out",cn:"入住与退房",tw:"入住與退房",jp:"チェックイン・アウト"},d:{type:"checkin",inL:{kr:"체크인",en:"Check-in",cn:"入住",tw:"入住",jp:"チェックイン"},inT:{kr:"오후 4:00",en:"4:00 PM",cn:"下午 4:00",tw:"下午 4:00",jp:"午後 4:00"},inN:{kr:"도어락 비밀번호 문자 발송",en:"Door code sent via SMS",cn:"门锁密码将通过短信发送",tw:"門鎖密碼將透過簡訊發送",jp:"暗証番号はメッセージで送信"},outL:{kr:"체크아웃",en:"Check-out",cn:"退房",tw:"退房",jp:"チェックアウト"},outT:{kr:"오전 11:00",en:"11:00 AM",cn:"上午 11:00",tw:"上午 11:00",jp:"午前 11:00"},outN:{kr:"퇴실 시간 준수 부탁드립니다.",en:"Please strictly respect check-out time.",cn:"为了下一位客人的入住，请准时退房。",tw:"為了下一位房客的入住，請準時退房。",jp:"時間厳守をお願いいたします。"}}},
       { num:"02",icon:"wifi",label:{kr:"Wi-Fi·TV",en:"Wi-Fi & TV",cn:"Wi-Fi·电视",tw:"Wi-Fi·電視",jp:"Wi-Fi・TV"},title:{kr:"Wi-Fi 및 TV 미러링",en:"Wi-Fi & TV Mirroring",cn:"Wi-Fi 与电视镜像",tw:"Wi-Fi 與電視鏡像",jp:"Wi-Fi とテレビミラーリング"},d:{type:"wifi",tvH:{kr:"TV 미러링 사용법",en:"How to Use TV Mirroring",cn:"电视镜像使用方法",tw:"電視鏡像使用方法",jp:"テレビミラーリングの使い方"},steps:{kr:["와이파이에 연결합니다.","휴대폰에 Google Home 앱을 설치합니다.","Google Home 앱에서 TV를 선택합니다.","화면 전송 버튼을 누릅니다.","연결을 승인하면 휴대폰 화면이 TV에 나타납니다."],en:["Connect Wi-Fi.","Install Google Home.","Select TV.","Tap Cast.","Approve."],cn:["连接Wi-Fi。","安装Google Home。","选择电视。","点击投屏。","确认连接。"],tw:["連線Wi-Fi。","安裝Google Home。","選擇電視。","點擊投屏。","確認連線。"],jp:["Wi-Fi接続。","Google Home導入。","テレビ選択。","キャスト。","承認。"]}}},
-      { num:"03",icon:"directions",label:{kr:"오시는 길",en:"Directions",cn:"交通指南",tw:"交通指南",jp:"アクセス"},title:{kr:"오시는 길",en:"Directions",cn:"交通路线",tw:"交通路線",jp:"アクセス"},d:{type:"directions",addrH:{kr:"숙소 주소 & 지도",en:"Address & Maps",cn:"地址与地图",tw:"地址與地圖",jp:"住所＆地図"},jibunL:{kr:"지번 주소",en:"Lot Address",cn:"地番地址",tw:"地番地址",jp:"地番住所"},roadL:{kr:"도로명 참고",en:"Road Address",cn:"道路名",tw:"道路名",jp:"道路名"},naverBtn:{kr:"네이버지도 ↗",en:"Naver Map ↗",cn:"Naver ↗",tw:"Naver ↗",jp:"NAVER ↗"},googleBtn:{kr:"구글지도 ↗",en:"Google Maps ↗",cn:"Google ↗",tw:"Google ↗",jp:"Google ↗"},walkH:{kr:"서면역 4번 출구 도보",en:"From Exit 4",cn:"4号口步行",tw:"4號口步行",jp:"4番出口徒歩"},walkTag:{kr:"약 3~5분",en:"3–5 min",cn:"3~5分",tw:"3~5分",jp:"3〜5分"},walkSteps:{kr:["서면역 4번 출구로 나옵니다.","중앙대로 722-2 방면으로 이동합니다.","부전동 156-51 입구를 확인합니다."],en:["Exit 4.","Head to 722-2.","Find entrance."],cn:["出4号口。","向722-2走。","确认入口。"],tw:["出4號口。","往722-2走。","確認入口。"],jp:["4番出口へ。","722-2方面へ。","入口確認。"]},fromAirDiv:{kr:"김해공항",en:"Airport",cn:"机场",tw:"機場",jp:"空港"},lrtH:{kr:"경전철+2호선",en:"LRT+Line 2",cn:"轻轨+2号线",tw:"輕軌+2號線",jp:"軽電鉄+2号線"},lrtTag:{kr:"약 35~40분",en:"35–40 min",cn:"35~40分",tw:"35~40分",jp:"35〜40分"},lrtSteps:{kr:["공항역 탑승","사상역 환승","서면역 하차"],en:["Board","Transfer","Exit Seomyeon"],cn:["乘车","换乘","下车"],tw:["乘車","轉乘","下車"],jp:["乗車","乗換","下車"]},limoH:{kr:"리무진",en:"Limousine",cn:"大巴",tw:"巴士",jp:"リムジン"},limoTag:{kr:"6,000원",en:"6,000 KRW",cn:"6,000韩元",tw:"6,000韓元",jp:"6,000W"},limoList:{kr:["공항리무진 2번 탑승"],en:["Line 2"],cn:["2号线"],tw:["2號線"],jp:["2番"]},airTaxiH:{kr:"택시",en:"Taxi",cn:"出租车",tw:"計程車",jp:"タクシー"},airTaxiTag:{kr:"약 2만원",en:"~20,000 KRW",cn:"约2万",tw:"約2萬",jp:"約2万W"},airTaxiList:{kr:["주소 제시"],en:["Show address"],cn:["出示地址"],tw:["出示地址"],jp:["住所提示"]},fromTrainDiv:{kr:"부산역",en:"Busan Sta.",cn:"釜山站",tw:"釜山站",jp:"釜山駅"},subH:{kr:"지하철 1호선",en:"Line 1",cn:"1号线",tw:"1號線",jp:"1号線"},subTag:{kr:"약 15~20분",en:"15–20 min",cn:"15~20分",tw:"15~20分",jp:"15〜20分"},subSteps:{kr:["노포 방면 6정거장 이동"],en:["6 stops to Seomyeon"],cn:["6站到西面"],tw:["6站到西面"],jp:["6駅で西面"]},taxiH:{kr:"택시",en:"Taxi",cn:"出租车",tw:"計程車",jp:"タクシー"},taxiTag:{kr:"약 15~25분",en:"15–25 min",cn:"15~25分",tw:"15~25分",jp:"15〜25分"},taxiList:{kr:["주소 제시"],en:["Show address"],cn:["出示地址"],tw:["出示地址"],jp:["住所提示"]},note:{kr:"서면역 4번 출구 인근",en:"Near Exit 4",cn:"4号口附近",tw:"4號口附近",jp:"4番出口近く"}}},
+      { num:"03",icon:"directions",label:{kr:"오시는 길",en:"Directions",cn:"交通指南",tw:"交通指南",jp:"アクセス"},title:{kr:"오시는 길",en:"Directions",cn:"交通路线",tw:"交通路線",jp:"アクセス"},d:{type:"directions",addrH:{kr:"숙소 주소 & 지도",en:"Address & Maps",cn:"地址与地图",tw:"地址與地圖",jp:"住所＆地図"},jibunL:{kr:"지번 주소",en:"Lot Address",cn:"地番地址",tw:"地番地址",jp:"地番住所"},roadL:{kr:"도로명 참고",en:"Road Address",cn:"道路名",tw:"道路名",jp:"道路名"},naverBtn:{kr:"네이버지도 ↗",en:"Naver Map ↗",cn:"Naver ↗",tw:"Naver ↗",jp:"NAVER ↗"},googleBtn:{kr:"구글지도 ↗",en:"Google Maps ↗",cn:"Google ↗",tw:"Google ↗",jp:"Google ↗"},walkH:{kr:"서면역 4번 출구 도보",en:"From Exit 4",cn:"4号口步行",tw:"4號口步行",jp:"4番出口徒歩"},walkTag:{kr:"약 3~5분",en:"3–5 min",cn:"3~5分",tw:"3~5分",jp:"3〜5分"},walkSteps:{kr:["서면역 4번 출구로 나옵니다.","중앙대로 722-2 방면으로 이동합니다.","부전동 156-51 입구를 확인합니다."],en:["Exit 4.","Head to 722-2.","Find entrance."],cn:["出4号口。","向722-2走。","确认入口。"],tw:["出4號口。","往722-2走。","確認入口。"],jp:["4番出口へ。","722-2方面へ。","入口確認。"]}}},
       { num:"04",icon:"food",feat:1,label:{kr:"맛집 가이드",en:"Food Guide",cn:"美食指南",tw:"美食指南",jp:"グルメガイド"},title:{kr:"서면·전포 맛집 지도",en:"Seomyeon Food Map",cn:"西面美食地图",tw:"西面美食地圖",jp:"西面グルメマップ"},d:{type:"food",h:{kr:"라온스테이 추천 맛집 18곳",en:"18 Curated Spots",cn:"18家严选餐厅",tw:"18家嚴選餐廳",jp:"厳選18店舗"},desc:{kr:"돼지국밥, 전포카페거리 등 도보 맛집 안내",en:"Walking guide near LAONSTAY",cn:"步行可达美食",tw:"步行可達美食",jp:"徒歩グルメ案内"},highlights:{kr:["로컬 노포","카페거리","지도 연동"],en:["Local spots","Cafes","Maps"],cn:["老字号","咖啡街","地图"],tw:["老字號","咖啡街","地圖"],jp:["老舗","カフェ","地図"]},btn:{kr:"서면·전포 맛집 앱 열기 ↗",en:"Open Food App ↗",cn:"打开美食应用 ↗",tw:"開啟美食應用 ↗",jp:"グルメアプリを開く ↗"}}},
-      { num:"05",icon:"festival",feat:1,label:{kr:"부산 축제",en:"Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},title:{kr:"부산 축제 (festival 저장소)",en:"Busan Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},d:{type:"festival"}},
+      { num:"05",icon:"festival",feat:1,label:{kr:"부산 축제",en:"Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},title:{kr:"부산 축제",en:"Busan Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},d:{type:"festival"}},
       { num:"06",icon:"ac",label:{kr:"냉난방기",en:"A/C",cn:"空调",tw:"冷暖氣",jp:"冷暖房"},title:{kr:"냉난방기 이용법",en:"A/C Guide",cn:"空调",tw:"冷暖氣",jp:"冷暖房"},d:{type:"ac",pTitle:{kr:"주요 버튼",en:"Buttons",cn:"按键",tw:"按鍵",jp:"ボタン"},btns:{kr:[["①","전원",1],["②","모드",0],["③","온도",0]],en:[["①","Power",1],["②","Mode",0],["③","Temp",0]],cn:[["①","电源",1],["②","模式",0],["③","温度",0]],tw:[["①","電源",1],["②","模式",0],["③","溫度",0]],jp:[["①","電源",1],["②","モード",0],["③","温度",0]]},steps:{kr:["전원","모드","온도"],en:["Power","Mode","Temp"],cn:["电源","模式","温度"],tw:["電源","模式","溫度"],jp:["電源","モード","温度"]},note:{kr:"3개 버튼만 사용",en:"Use 3 buttons",cn:"用3键",tw:"用3鍵",jp:"3ボタンのみ"}}},
       { num:"07",icon:"induction",label:{kr:"인덕션",en:"Induction",cn:"电磁炉",tw:"電磁爐",jp:"IH"},title:{kr:"인덕션 이용법",en:"Induction",cn:"电磁炉",tw:"電磁爐",jp:"IH"},d:{type:"induction",keys:{kr:["전원","좌","타이머","우","정지","잠금"],en:["Power","L","Timer","R","Pause","Lock"],cn:["电源","左","定时","右","暂停","锁定"],tw:["電源","左","定時","右","暫停","鎖定"],jp:["電源","左","タイマー","右","停止","ロック"]},steps:{kr:["길게 눌러 잠금 해제 후 사용"],en:["Hold to unlock & use"],cn:["长按解锁后使用"],tw:["長按解鎖後使用"],jp:["長押し解除して使用"]}}},
       { num:"08",icon:"footbath",label:{kr:"족욕탕",en:"Foot Bath",cn:"泡脚",tw:"足浴",jp:"足湯"},title:{kr:"족욕탕",en:"Foot Bath",cn:"泡脚",tw:"足浴",jp:"足湯"},d:{type:"bullets",h:{kr:"이용 안내",en:"Guide",cn:"说明",tw:"說明",jp:"案内"},list:{kr:["마개 닫고 온수 사용 후 배수"],en:["Close drain, fill, drain after"],cn:["关塞注水后排水"],tw:["關塞注水後排水"],jp:["栓をして給湯後排水"]}}},
@@ -260,7 +248,7 @@
 
     let lang = "kr", idx = -1, isOpen = false, toastTimer = null;
     let checked = [false, false, false, false];
-    let festivalState = { status: "idle", url: "", kind: "", data: null, tried: [] };
+    let festivalState = { status: "idle", url: "", kind: "", data: null, files: [] };
     try {
       const saved = JSON.parse(localStorage.getItem("laon_chk_v2"));
       if (Array.isArray(saved) && saved.length === 4) checked = saved;
@@ -271,58 +259,56 @@
       return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
-    async function tryPagesIframe() {
+    async function discoverFestivalFiles() {
       try {
-        const res = await fetch(FESTIVAL_PAGES_URL + "?t=" + Date.now(), { cache: "no-store" });
-        if (res.ok) {
-          festivalState = { status: "loaded", url: FESTIVAL_PAGES_URL, kind: "iframe", data: null, tried: festivalState.tried };
-          return true;
-        }
-        festivalState.tried.push(FESTIVAL_PAGES_URL + " (HTTP " + res.status + ")");
-      } catch (e) {
-        festivalState.tried.push(FESTIVAL_PAGES_URL + " (" + (e?.message || "오류") + ")");
+        const res = await fetch("https://api.github.com/repos/" + FESTIVAL_REPO + "/contents/", { cache: "no-store" });
+        if (!res.ok) return [];
+        const items = await res.json();
+        if (!Array.isArray(items)) return [];
+        return items.filter(x => x.type === "file" && x.download_url).map(x => ({ name: x.name, url: x.download_url }));
+      } catch (_) {
+        return [];
       }
-      return false;
     }
 
     async function loadFestival(force = false) {
       if (!force && (festivalState.status === "loaded" || festivalState.status === "loading")) return;
-      festivalState = { status: "loading", url: "", kind: "", data: null, tried: [] };
+      festivalState = { status: "loading", url: "", kind: "", data: null, files: [] };
       if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
 
-      if (await tryPagesIframe()) {
-        if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
-        return;
-      }
+      const repoFiles = await discoverFestivalFiles();
+      festivalState.files = repoFiles;
 
-      for (const rawUrl of FESTIVAL_CANDIDATES) {
-        const url = rawUrl + (rawUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+      const jsonFile = repoFiles.find(f => /\.json$/i.test(f.name));
+      const mdFile = repoFiles.find(f => /\.md$/i.test(f.name));
+      const htmlFile = repoFiles.find(f => /^index\.html?$/i.test(f.name));
+      const candidates = [
+        ...(jsonFile ? [jsonFile.url] : []),
+        ...(mdFile ? [mdFile.url] : []),
+        ...FESTIVAL_CANDIDATES,
+        ...(htmlFile ? [htmlFile.url] : [])
+      ];
+
+      for (const rawUrl of candidates) {
         try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) {
-            festivalState.tried.push(rawUrl + " (HTTP " + res.status + ")");
-            continue;
-          }
+          const res = await fetch(rawUrl + (rawUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+          if (!res.ok) continue;
           const text = await res.text();
-          if (rawUrl.endsWith(".json")) {
-            festivalState = { status: "loaded", url: rawUrl, kind: "json", data: JSON.parse(text), tried: festivalState.tried };
-            break;
+          if (/\.json(\?|$)/i.test(rawUrl)) {
+            festivalState = { status: "loaded", url: rawUrl, kind: "json", data: JSON.parse(text), files: repoFiles };
+            if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
+            return;
           }
-          if (rawUrl.endsWith(".html")) {
-            festivalState = { status: "loaded", url: rawUrl, kind: "html", data: text, tried: festivalState.tried };
-            break;
+          if (/\.md(\?|$)/i.test(rawUrl)) {
+            festivalState = { status: "loaded", url: rawUrl, kind: "text", data: text, files: repoFiles };
+            if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
+            return;
           }
-          festivalState = { status: "loaded", url: rawUrl, kind: "text", data: text, tried: festivalState.tried };
-          break;
-        } catch (err) {
-          festivalState.tried.push(rawUrl + " (" + (err?.message || "오류") + ")");
-        }
+        } catch (_) {}
       }
 
-      if (festivalState.status !== "loaded") {
-        festivalState.status = "error";
-        festivalState.data = DEFAULT_FESTIVALS;
-      }
+      // JSON/MD가 없으면 GitHub Pages iframe으로 직접 연결
+      festivalState = { status: "loaded", url: FESTIVAL_PAGES_URL, kind: "iframe", data: null, files: repoFiles };
       if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
     }
 
@@ -330,30 +316,28 @@
       if (festivalState.status === "idle" || festivalState.status === "loading") {
         return '<div class="note">' + esc(t.loading) + '</div>';
       }
-      if (festivalState.status === "loaded") {
-        const sourceNote = '<div class="note">연결됨: ' + esc(festivalState.url) + '</div>';
-        if (festivalState.kind === "iframe" || festivalState.kind === "html") {
-          return sourceNote + '<iframe class="fest-frame" src="' + esc(festivalState.url) + '" loading="lazy"></iframe>';
-        }
-        if (festivalState.kind === "text") {
-          return sourceNote + '<div class="card"><p class="fest-desc">' + esc(festivalState.data) + '</p></div>';
-        }
+      if (festivalState.kind === "iframe") {
+        const listInfo = festivalState.files.length ? " · 파일: " + festivalState.files.map(f => f.name).join(", ") : "";
+        return '<div class="note">연결됨: ' + esc(festivalState.url + listInfo) + '</div>' +
+          '<iframe class="fest-frame" src="' + esc(festivalState.url) + '" loading="lazy"></iframe>' +
+          '<a href="' + esc(festivalState.url) + '" target="_blank" rel="noopener noreferrer" class="action-btn">새 창에서 축제 페이지 열기 ↗</a>';
+      }
+      if (festivalState.kind === "text") {
+        return '<div class="note">연결됨: ' + esc(festivalState.url) + '</div><div class="card"><p class="fest-desc">' + esc(festivalState.data) + '</p></div>';
+      }
+      if (festivalState.kind === "json") {
         const raw = festivalState.data;
         const list = Array.isArray(raw) ? raw : (raw?.[lang] || raw?.kr || []);
         if (Array.isArray(list) && list.length) {
-          return sourceNote + list.map(f =>
-            '<div class="card">' +
-              '<div class="c-title"><span>' + esc(f.name || f.title || "") + '</span>' +
-              (f.season ? '<span class="tag-pill">' + esc(f.season) + '</span>' : "") + '</div>' +
-              (f.area ? '<div class="fest-meta">' + esc(f.area) + (f.period ? " · " + esc(f.period) : "") + '</div>' : "") +
-              '<p class="fest-desc">' + esc(f.desc || f.description || "") + '</p>' +
-              (f.image ? '<img class="fest-img" src="' + esc(f.image) + '" alt="' + esc(f.name || "") + '" loading="lazy" />' : "") +
-            '</div>'
+          return '<div class="note">연결됨: ' + esc(festivalState.url) + '</div>' + list.map(f =>
+            '<div class="card"><div class="c-title"><span>' + esc(f.name || f.title || "") + '</span>' +
+            (f.season ? '<span class="tag-pill">' + esc(f.season) + '</span>' : "") + '</div>' +
+            (f.area ? '<div class="fest-meta">' + esc(f.area) + (f.period ? " · " + esc(f.period) : "") + '</div>' : "") +
+            '<p class="fest-desc">' + esc(f.desc || f.description || "") + '</p></div>'
           ).join("");
         }
       }
-      return '<div class="warn">festival 저장소 파일을 불러오지 못했습니다.<br><small style="font-weight:400">' + esc(festivalState.tried.join(" / ")) + '</small><br><button type="button" class="retry-btn" id="retryFestBtn">' + esc(t.retry) + '</button></div>' +
-        DEFAULT_FESTIVALS.kr.map(f => '<div class="card"><div class="c-title"><span>' + esc(f.name) + '</span><span class="tag-pill">' + esc(f.season) + '</span></div><div class="fest-meta">' + esc(f.area) + '</div><p class="fest-desc">' + esc(f.desc) + '</p></div>').join("");
+      return '<div class="warn">연결 재시도가 필요합니다.<button type="button" class="retry-btn" id="retryFestBtn">' + esc(t.retry) + '</button></div>';
     }
 
     const listSteps = (arr, org) => '<ol class="steps">' + arr.map((s, i) => '<li><span class="snum' + (org && i === 0 ? " org" : "") + '">' + (i + 1) + '</span><span>' + s + '</span></li>').join("") + "</ol>";
