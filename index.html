@@ -167,7 +167,7 @@
         <button type="button" class="active" data-lang="kr">한국어</button>
         <button type="button" data-lang="en">EN</button>
         <button type="button" data-lang="cn">简体</button>
-        <button type="button" data-lang="tw">繁體</button>
+        <button type="button" class="active" data-lang="tw">繁體</button>
         <button type="button" data-lang="jp">日本語</button>
       </div>
       <div class="s-body" id="sheetBody"></div>
@@ -190,7 +190,7 @@
     const ADDR_ROAD = "부산광역시 부산진구 서전로10번길 (부전동 156-51)";
     const GOOGLE_PLACE_ID = "ChIJyfXQVfTraDURdfC9EKBwxSI";
     const NAVER_MAP_URL = "https://map.naver.com/p/search/" + encodeURIComponent(ADDR_JIBUN);
-    const GOOGLE_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("라온스테이 부산광역시 부산진구 부전동 156-51") + "&query_place_id=" + GOOGLE_PLACE_ID;
+    const GOOGLE_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("라온스테이 " + ADDR_JIBUN) + "&query_place_id=" + GOOGLE_PLACE_ID;
     const RESTAURANT_APP_URL = "https://laonstaykorea.github.io/restaurant/";
 
     const ICONS = {
