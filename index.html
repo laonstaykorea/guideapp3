@@ -116,7 +116,8 @@
     .fest-meta{font-size:12px;color:var(--mu);margin-bottom:6px;font-weight:600}
     .fest-desc{font-size:13.5px;color:var(--tx);line-height:1.5;word-break:keep-all;white-space:pre-line}
     .fest-img{width:100%;max-height:190px;object-fit:cover;border-radius:11px;margin-top:10px;display:block}
-    .fest-frame{width:100%;min-height:420px;border:1px solid var(--bd);border-radius:14px;background:#FFF}
+    .fest-frame{width:100%;min-height:480px;border:1px solid var(--bd);border-radius:14px;background:#FFF}
+    .retry-btn{border:none;background:var(--dk);color:#FFF;font:600 12.5px/1 inherit;padding:9px 14px;border-radius:10px;cursor:pointer;margin-top:8px}
     .s-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:var(--card);flex-shrink:0}
     .nbtn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:600 13px/1 inherit;padding:12px 8px;border-radius:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .nbtn.pri{background:var(--dk);border-color:var(--dk);color:#FFF}
@@ -169,7 +170,7 @@
       </div>
       <div class="s-lang">
         <button type="button" class="active" data-lang="kr">한국어</button>
-        <button type="button" data-lang="en">EN</button>
+        <button type="button" class="active" data-lang="en">EN</button>
         <button type="button" data-lang="cn">简体</button>
         <button type="button" data-lang="tw">繁體</button>
         <button type="button" data-lang="jp">日本語</button>
@@ -197,21 +198,20 @@
     const GOOGLE_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("라온스테이 " + ADDR_JIBUN) + "&query_place_id=" + GOOGLE_PLACE_ID;
     const RESTAURANT_APP_URL = "https://laonstaykorea.github.io/restaurant/";
 
-    // [필수] 본인 GitHub에 올린 축제 데이터 파일 경로/URL
-    // 예: "./festivals.json", "./festivals.md", "./festival.html"
-    const FESTIVAL_DATA_URL = "./festivals.json";
-    // "json" | "text" | "html"
-    const FESTIVAL_FORMAT = "json";
+    // Public 저장소 laonstaykorea/festival 에서 우선순위로 불러옵니다.
+    const FESTIVAL_PAGES_URL = "https://laonstaykorea.github.io/festival/";
+    const FESTIVAL_CANDIDATES = [
+      "https://raw.githubusercontent.com/laonstaykorea/festival/main/festivals.json",
+      "https://raw.githubusercontent.com/laonstaykorea/festival/main/festival.json",
+      "https://raw.githubusercontent.com/laonstaykorea/festival/main/festivals.md",
+      "https://raw.githubusercontent.com/laonstaykorea/festival/main/festival.md",
+      "https://raw.githubusercontent.com/laonstaykorea/festival/main/index.html"
+    ];
 
     const DEFAULT_FESTIVALS = {
       kr: [
-        { season: "봄", name: "부산진꽃축제 · 낙동강유채꽃축제", area: "부산시민공원 · 대저생태공원", desc: "저장소에 festivals.json을 올리면 내장 예시 대신 해당 내용이 표시됩니다." },
-        { season: "가을", name: "부산불꽃축제", area: "광안리 해수욕장 일대", desc: "가을 시즌 대표 불꽃 행사 안내입니다." }
-      ],
-      en: [{ season: "Spring", name: "Busan Spring Festivals", area: "Busan Citizens Park", desc: "Upload festivals.json to your repo to show your own content." }],
-      cn: [{ season: "春季", name: "釜山春季庆典", area: "釜山市民公园", desc: "上传 festivals.json 后将显示您的自定义内容。" }],
-      tw: [{ season: "春季", name: "釜山春季慶典", area: "釜山市民公園", desc: "上傳 festivals.json 後將顯示您的自訂內容。" }],
-      jp: [{ season: "春", name: "釜山春祭り", area: "釜山市民公園", desc: "festivals.json を追加すると独自内容が表示されます。" }]
+        { season: "봄", name: "부산진꽃축제 · 낙동강유채꽃축제", area: "부산시민공원 · 대저생태공원", desc: "laonstaykorea/festival 저장소의 파일이 연결되지 않아 기본 안내를 표시 중입니다." }
+      ]
     };
 
     const ICONS = {
@@ -233,421 +233,130 @@
     };
 
     const UI = {
-      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",copied:"복사됨",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료",loading:"GitHub에서 축제 내용을 불러오는 중...",fallback:"GitHub 파일을 불러오지 못해 기본 안내를 표시합니다."},
-      en:{title:"LAONSTAY Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",copied:"Copied",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done",loading:"Loading festivals from GitHub...",fallback:"Showing fallback data."},
-      cn:{title:"LAONSTAY 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",copied:"已复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成",loading:"正在从 GitHub 加载庆典内容...",fallback:"无法读取 GitHub 文件，显示默认内容。"},
-      tw:{title:"LAONSTAY 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",copied:"已複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成",loading:"正在從 GitHub 載入慶典內容...",fallback:"無法讀取 GitHub 檔案，顯示預設內容。"},
-      jp:{title:"LAONSTAY 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",copied:"完了",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了",loading:"GitHub から祭情報を読み込み中...",fallback:"GitHub ファイルを読み込めなかったため初期表示中です。"}
+      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",copied:"복사됨",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료",loading:"festival 저장소에서 내용을 불러오는 중...",retry:"다시 불러오기"},
+      en:{title:"LAONSTAY Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",copied:"Copied",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done",loading:"Loading from festival repo...",retry:"Retry"},
+      cn:{title:"LAONSTAY 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",copied:"已复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成",loading:"正在从 festival 仓库加载...",retry:"重试"},
+      tw:{title:"LAONSTAY 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",copied:"已複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成",loading:"正在從 festival 儲存庫載入...",retry:"重試"},
+      jp:{title:"LAONSTAY 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",copied:"完了",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了",loading:"festival リポジトリから読み込み中...",retry:"再試行"}
     };
 
     const ITEMS = [
-      {
-        num:"01",icon:"checkin",
-        label:{kr:"체크인·아웃",en:"Check-in/Out",cn:"入退房",tw:"入住·退房",jp:"入退室"},
-        title:{kr:"체크인 & 체크아웃",en:"Check-in & Check-out",cn:"入住与退房",tw:"入住與退房",jp:"チェックイン・アウト"},
-        d:{
-          type:"checkin",
-          inL:{kr:"체크인",en:"Check-in",cn:"入住",tw:"入住",jp:"チェックイン"},
-          inT:{kr:"오후 4:00",en:"4:00 PM",cn:"下午 4:00",tw:"下午 4:00",jp:"午後 4:00"},
-          inN:{kr:"도어락 비밀번호 문자 발송",en:"Door code sent via SMS",cn:"门锁密码将通过短信发送",tw:"門鎖密碼將透過簡訊發送",jp:"暗証番号はメッセージで送信"},
-          outL:{kr:"체크아웃",en:"Check-out",cn:"退房",tw:"退房",jp:"チェックアウト"},
-          outT:{kr:"오전 11:00",en:"11:00 AM",cn:"上午 11:00",tw:"上午 11:00",jp:"午前 11:00"},
-          outN:{kr:"퇴실 시간 준수 부탁드립니다.",en:"Please strictly respect check-out time.",cn:"为了下一位客人的入住，请准时退房。",tw:"為了下一位房客的入住，請準時退房。",jp:"時間厳守をお願いいたします。"}
-        }
-      },
-      {
-        num:"02",icon:"wifi",
-        label:{kr:"Wi-Fi·TV",en:"Wi-Fi & TV",cn:"Wi-Fi·电视",tw:"Wi-Fi·電視",jp:"Wi-Fi・TV"},
-        title:{kr:"Wi-Fi 및 TV 미러링",en:"Wi-Fi & TV Mirroring",cn:"Wi-Fi 与电视镜像",tw:"Wi-Fi 與電視鏡像",jp:"Wi-Fi とテレビミラーリング"},
-        d:{
-          type:"wifi",
-          tvH:{kr:"TV 미러링 사용법",en:"How to Use TV Mirroring",cn:"电视镜像使用方法",tw:"電視鏡像使用方法",jp:"テレビミラーリングの使い方"},
-          steps:{
-            kr:["와이파이에 연결합니다.","휴대폰에 Google Home 앱을 설치합니다.","Google Home 앱에서 TV를 선택합니다.","화면 전송 버튼을 누릅니다.","연결을 승인하면 휴대폰 화면이 TV에 나타납니다."],
-            en:["Connect your phone to the room Wi-Fi.","Install the Google Home app on your phone.","Select the TV in the Google Home app.","Tap the Cast (screen transfer) button.","Once approved, your phone screen appears on the TV."],
-            cn:["连接客房 Wi-Fi。","在手机上安装 Google Home 应用。","在 Google Home 应用中选择电视。","点击屏幕传输（投屏）按钮。","连接批准后，手机画面就会显示在电视上。"],
-            tw:["連線至客房 Wi-Fi。","在手機上安裝 Google Home 應用程式。","在 Google Home 應用程式中選擇電視。","點擊螢幕投放（投屏）按鈕。","連線核准後，手機畫面即會顯示在電視上。"],
-            jp:["Wi-Fi に接続します。","スマホに Google Home アプリをインストールします。","Google Home アプリで「テレビ」を選択します。","画面転送（キャスト）ボタンを押します。","接続が承認されると、スマホ画面がテレビに表示されます。"]
-          }
-        }
-      },
-      {
-        num:"03",icon:"directions",
-        label:{kr:"오시는 길",en:"Directions",cn:"交通指南",tw:"交通指南",jp:"アクセス"},
-        title:{kr:"오시는 길 (서면역 · 공항 · 부산역)",en:"Directions (Station, Airport & Train)",cn:"交通路线（西面站·机场·釜山站）",tw:"交通路線（西面站·機場·釜山站）",jp:"アクセス（西面駅・空港・釜山駅）"},
-        d:{
-          type:"directions",
-          addrH:{kr:"숙소 주소 & 지도 바로 열기",en:"Property Address & Open in Maps",cn:"住宿地址与地图导航",tw:"住宿地址與地圖導航",jp:"宿泊先住所＆地図アプリを開く"},
-          jibunL:{kr:"지번 주소 (지도 검색용)",en:"Lot Address (For Maps)",cn:"地番地址（地图搜索用）",tw:"地番地址（地圖搜尋用）",jp:"地番住所（地図検索用）"},
-          roadL:{kr:"도로명 참고",en:"Road Reference",cn:"道路名参考",tw:"道路名參考",jp:"道路名参考"},
-          naverBtn:{kr:"네이버지도 열기 ↗",en:"Naver Map ↗",cn:"打开 Naver 地图 ↗",tw:"開啟 Naver 地圖 ↗",jp:"NAVERマップ ↗"},
-          googleBtn:{kr:"구글지도 열기 ↗",en:"Google Maps ↗",cn:"打开谷歌地图 ↗",tw:"開啟 Google 地圖 ↗",jp:"Googleマップ ↗"},
-          walkH:{kr:"🚶 서면역 4번 출구 → 숙소 입구 상세 도보 안내",en:"🚶 Seomyeon Stn Exit 4 → Entrance Walk Guide",cn:"🚶 西面站4号出口 → 住宿入口步行详细指南",tw:"🚶 西面站4號出口 → 住宿入口步行詳細指南",jp:"🚶 西面駅4番出口 → 建物入口までの徒歩案内"},
-          walkTag:{kr:"도보 약 3~5분",en:"3–5 min walk",cn:"步行约 3~5 分钟",tw:"步行約 3~5 分鐘",jp:"徒歩約3〜5分"},
-          walkSteps:{
-            kr:["서면역 4번 출구로 나와 중앙대로 722-2 방면으로 이동합니다.","표시된 진입로를 따라 안쪽으로 들어가면 숙소 인근에 도착합니다.","안내된 위치에서 '부전동 156-51 (라온스테이 서면)' 건물 입구를 확인해 주세요.","건물 출입문 도어락에 체크인 안내 문자로 받으신 비밀번호를 입력하고 입장해 주세요."],
-            en:["Exit Seomyeon Station via Exit 4 and head toward Jungang-daero 722-2.","Follow the marked approach to reach the area near the property.","Locate the building entrance at 'Bujeon-dong 156-51 (LAONSTAY Seomyeon)'.","Enter the door lock passcode sent in your check-in SMS to enter the building."],
-            cn:["从西面站4号出口出站后，向中央大路 722-2 方向移动。","沿着指示入口向内走即可到达住宿附近。","在引导位置确认“釜田洞 156-51（LAONSTAY 西面）”大楼入口。","在建筑大门密码锁上输入入住短信中发送的密码即可进入。"],
-            tw:["從西面站4號出口出站後，往中央大路 722-2 方向移動。","沿著指引入口向內走即可抵達住宿附近。","於引導位置確認「釜田洞 156-51（LAONSTAY 西面）」大樓入口。","在建築大門密碼鎖上輸入入住簡訊中發送的密碼即可進入。"],
-            jp:["西面駅4番出口を出て、中央大路 722-2 方面へ向かいます。","案内ルートに沿って進むと宿泊先周辺に到着します。","案内された場所で「釜田洞 156-51（ラオンステイ西面）」の建物入口をご確認ください。","建物入口のドアロックにチェックイン案内メッセージでお送りした暗証番号を入力してお入りください。"]
-          },
-          fromAirDiv:{kr:"✈️ 김해국제공항 (PUS) 출발",en:"✈️ From Gimhae Airport (PUS)",cn:"✈️ 金海国际机场（PUS）出发",tw:"✈️ 金海國際機場（PUS）出發",jp:"✈️ 金海国際空港（PUS）発"},
-          lrtH:{kr:"① 경전철 + 지하철 2호선",en:"① Light Rail + Metro Line 2",cn:"① 轻轨 + 地铁2号线",tw:"① 輕軌 + 地鐵2號線",jp:"① 軽電鉄＋地下鉄2号線"},
-          lrtTag:{kr:"약 35~40분",en:"Approx. 35–40 min",cn:"约 35~40 分钟",tw:"約 35~40 分鐘",jp:"約35〜40分"},
-          lrtSteps:{
-            kr:["공항 청사 맞은편 '공항역'에서 부산김해경전철(사상 방면)을 탑승합니다. (3정거장 / 약 7분)","종점인 '사상역'에서 하차 후 연결 통로를 따라 지하철 2호선(장산 방면)으로 환승합니다.","8정거장 이동 후 '서면역'에서 하차하여 4번 출구로 나옵니다. (교통카드 기준 약 1,600~1,800원)"],
-            en:["Board the Busan-Gimhae Light Rail (toward Sasang) at Airport Station across from the terminal (3 stops / ~7 min).","Get off at Sasang Station and transfer via the connecting walkway to Metro Line 2 (toward Jangsan).","Ride 8 stops to Seomyeon Station and take Exit 4 (approx. 1,600–1,800 KRW by transit card)."],
-            cn:["在航站楼对面的“机场站”乘坐釜山金海轻轨（往沙上方向，3站/约7分钟）。","在终点站“沙上站”下车后，沿换乘通道换乘地铁2号线（往苌山方向）。","乘坐8站后在“西面站”下车，从4号出口出站（交通卡约1,600~1,800韩元）。"],
-            tw:["在航廈對面的「機場站」搭乘釜山金海輕軌（往沙上方向，3站/約7分鐘）。","於終點站「沙上站」下車後，沿連通道轉乘地鐵2號線（往萇山方向）。","搭乘8站後於「西面站」下車，從4號出口出站（交通卡約1,600~1,800韓元）。"],
-            jp:["ターミナル向かいの「空港駅」から釜山金海軽電鉄（沙上方面）に乗車します（3駅・約7分）。","終点「沙上（ササン）駅」で下車し、連絡通路を通って地下鉄2号線（萇山方面）へ乗り換えます。","8駅目の「西面駅」で下車し、4番出口から地上へ出ます（交通カード約1,600〜1,800ウォン）。"]
-          },
-          limoH:{kr:"② 공항 리무진버스 (서면·부전 노선)",en:"② Airport Limousine Bus (Seomyeon)",cn:"② 机场豪华大巴（西面·釜田线）",tw:"② 機場豪華巴士（西面·釜田線）",jp:"② 空港リムジンバス（西面・釜田線）"},
-          limoTag:{kr:"약 45~50분 · 6,000원",en:"45–50 min · 6,000 KRW",cn:"约45~50分 · 6,000韩元",tw:"約45~50分 · 6,000韓元",jp:"約45〜50分・6,000W"},
-          limoList:{
-            kr:["국제선·국내선 청사 1층 리무진 승차장에서 '공항리무진 2번(서면·부전 방면)' 버스에 탑승합니다.","환승 없이 서면 정류장에 하차할 수 있으며, 큰 캐리어는 버스 하단 짐칸에 보관 가능합니다.","성인 요금은 6,000원(교통카드·신용카드 전용, 현금 불가)이며 도로 상황에 따라 약 45~50분 소요됩니다."],
-            en:["Board Airport Limousine Line 2 (toward Seomyeon / Bujeon) at the 1st-floor bus stop outside the terminal.","Direct ride with no transfers, and large suitcases can be stored in the luggage compartment underneath.","Adult fare is 6,000 KRW (transit/credit card only, no cash) and takes about 45–50 minutes depending on traffic."],
-            cn:["在国际/国内航站楼1楼豪华大巴乘车处搭乘“机场大巴2号线（往西面·釜田方向）”。","无需换乘即可直达西面站，大件行李箱可放置于巴士下方行李舱。","成人票价为6,000韩元（仅限交通卡或信用卡刷卡，不收现金），视路况约需45~50分钟。"],
-            tw:["在國際/國內航廈1樓豪華巴士乘車處搭乘「機場巴士2號線（往西面·釜田方向）」。","無需轉乘即可直達西面站，大型行李箱可放置於巴士下方行李艙。","成人票價為6,000韓元（僅限交通卡或信用卡刷卡，不收現金），視路況約需45~50分鐘。"],
-            jp:["国際線・国内線ターミナル1階のリムジン乗り場から「空港リムジン2番（西面・釜田方面）」に乗車します。","乗り換えなしで西面まで直行でき、大型スーツケースは車体下のトランクに預けられます。","大人運賃は6,000ウォン（交通カード・クレジットカード専用、現金不可）、所要時間は約45〜50分です。"]
-          },
-          airTaxiH:{kr:"③ 공항 택시 이용",en:"③ Airport Taxi",cn:"③ 机场出租车",tw:"③ 機場計程車",jp:"③ 空港タクシー"},
-          airTaxiTag:{kr:"약 25~45분 · 약 2만원",en:"25–45 min · ~20,000 KRW",cn:"约25~45分 · 约2万韩元",tw:"約25~45分 · 約2萬韓元",jp:"約25〜45分・約2万W"},
-          airTaxiList:{
-            kr:["청사 1층 횡단보도 앞 일반택시 승강장에서 탑승 후 상단 주소를 기사님께 보여주세요.","거리 약 15km로 교통 상황에 따라 25~45분 소요되며, 일반택시 기준 요금은 약 18,000~22,000원입니다.","일행이 4인 이상이거나 대형 캐리어가 많은 경우 대형택시·밴 호출을 권장합니다."],
-            en:["Board a standard taxi at the 1st-floor taxi stand across the crosswalk and show the address above.","Distance is ~15 km (25–45 min depending on traffic); standard meter fare is roughly 18,000–22,000 KRW.","If traveling in a group of 4+ with multiple large suitcases, a jumbo taxi or van is recommended."],
-            cn:["在航站楼1楼人行横道前的普通出租车乘车点上车，将上方韩文地址出示给司机即可。","全程约15公里，视交通情况需25~45分钟，普通出租车费用约18,000~22,000韩元。","如同行4人以上或大型行李箱较多，建议预约大型出租车或商务车。"],
-            tw:["在航廈1樓斑馬線前的一般計程車招呼站上車，將上方韓文地址出示給司機即可。","全程約15公里，視交通狀況需25~45分鐘，一般計程車車資約18,000~22,000韓元。","若同行4人以上或大型行李箱較多，建議預約大型計程車或商務車。"],
-            jp:["ターミナル1階の横断歩道前の一般タクシー乗り場から乗車し、上記の韓国語住所をご提示ください。","距離は約15km、道路状況により25〜45分、一般タクシー料金は約18,000〜22,000ウォンです。","4名様以上や大型スーツケースが多い場合は、大型タクシーやバンのご利用が便利です。"]
-          },
-          fromTrainDiv:{kr:"🚄 부산역 (KTX) 출발",en:"🚄 From Busan Station (KTX)",cn:"🚄 釜山站（KTX）出发",tw:"🚄 釜山站（KTX）出發",jp:"🚄 釜山駅（KTX）発"},
-          subH:{kr:"① 지하철 이용 (1호선)",en:"① By Subway (Line 1)",cn:"① 乘坐地铁（1号线）",tw:"① 搭乘捷運（1號線）",jp:"① 地下鉄（1号線）"},
-          subTag:{kr:"약 15~20분",en:"Approx. 15–20 min",cn:"约 15~20 分钟",tw:"約 15~20 分鐘",jp:"約15〜20分"},
-          subSteps:{
-            kr:["부산역(1호선)에서 '노포' 방면 열차에 탑승합니다.","6정거장 이동 후 '서면역'에서 하차합니다.","서면역 4번 출구로 나와 상단 '도보 안내'를 따라 이동해 주세요."],
-            en:["Board Busan Metro Line 1 at Busan Station toward Nopo.","Travel 6 stops and get off at Seomyeon Station.","Take Exit 4 and follow the walking guide above to reach the entrance."],
-            cn:["在釜山站乘坐地铁1号线（往老圃方向）。","乘坐6站后在“西面站”下车。","从西面站4号出口出站，参照上方“步行详细指南”前往即可。"],
-            tw:["在釜山站搭乘地鐵1號線（往老圃方向）。","搭乘6站後於「西面站」下車。","從西面站4號出口出站，參照上方「步行詳細指南」前往即可。"],
-            jp:["釜山駅から地下鉄1号線（老圃方面）に乗車します。","6駅目の「西面（ソミョン）駅」で下車します。","西面駅4番出口を出て、上記の「徒歩案内」に沿ってお越しください。"]
-          },
-          taxiH:{kr:"② 택시 이용",en:"② By Taxi",cn:"② 乘坐出租车",tw:"② 搭乘計程車",jp:"② タクシー"},
-          taxiTag:{kr:"약 15~25분",en:"Approx. 15–25 min",cn:"约 15~25 分钟",tw:"約 15~25 分鐘",jp:"約15〜25分"},
-          taxiList:{
-            kr:["부산역 택시 승강장에서 탑승 후 기사님께 위 주소를 보여주세요.","교통 상황에 따라 약 15~25분 소요되며, 요금은 약 8,000~11,000원 수준입니다.","일찍 도착하신 경우 1층·3층 계단 짐보관실을 먼저 이용하실 수 있습니다."],
-            en:["Board a taxi at the Busan Station taxi stand and show the Korean address above to the driver.","The ride takes about 15–25 minutes depending on traffic (approx. 8,000–11,000 KRW).","If you arrive early, you may use our 1st or 3rd floor luggage storage first."],
-            cn:["在釜山站出租车乘车点上车后，将上方韩文地址出示给司机即可。","视交通情况约需15~25分钟，车费约8,000~11,000韩元。","如提前抵达，可先使用1楼和3楼楼梯处的行李寄存处。"],
-            tw:["在釜山站計程車招呼站上車後，將上方韓文地址出示給司機即可。","視交通狀況約需15~25分鐘，車資約8,000~11,000韓元。","若提早抵達，可先使用1樓與3樓樓梯間的行李寄放處。"],
-            jp:["釜山駅のタクシー乗り場から乗車し、上記の韓国語住所を運転手にお見せください。","道路状況により約15〜25分、料金は約8,000〜11,000ウォンです。","早めにご到着の場合は、1階・3階の荷物預かりスペースをご利用いただけます。"]
-          },
-          note:{kr:"서면역 4번 출구 인근 중심가에 위치해 있어 체크인 전후 식사 및 이동이 편리합니다.",en:"Located right near Seomyeon Station Exit 4, making dining and transit convenient before and after check-in.",cn:"位于西面站4号出口附近中心区，入住前后用餐与出行都非常方便。",tw:"位於西面站4號出口附近中心區，入住前後用餐與交通都非常便利。",jp:"西面駅4番出口すぐの中心エリアにあり、チェックイン前後の食事や移動に便利です。"}
-        }
-      },
-      {
-        num:"04",icon:"food",feat:1,
-        label:{kr:"맛집 가이드",en:"Food Guide",cn:"美食指南",tw:"美食指南",jp:"グルメガイド"},
-        title:{kr:"서면·전포 맛집 지도",en:"Seomyeon & Jeonpo Food Map",cn:"西面·田浦美食地图",tw:"西面·田浦美食地圖",jp:"西面・田浦グルメマップ"},
-        d:{
-          type:"food",
-          h:{kr:"라온스테이 추천 로컬 맛집 가이드",en:"LAONSTAY Curated Local Restaurant Guide",cn:"LAONSTAY 严选本地美食指南",tw:"LAONSTAY 嚴選在地美食指南",jp:"LAONSTAY厳選ローカルグルメガイド"},
-          desc:{kr:"돼지국밥 골목, 전포카페거리, 현지인 인기 고깃집·밀면 등 라온스테이 서면에서 도보로 이동 가능한 엄선 맛집 18곳을 사진·지도와 함께 확인하실 수 있습니다.",en:"Explore 18 handpicked restaurants and cafes within walking distance of LAONSTAY Seomyeon—including Dwaeji Gukbap Street, Jeonpo Cafe Street, BBQ, and Milmyeon—complete with photos and map routes.",cn:"查看从 LAONSTAY 西面步行可达的18家精选本地餐厅与咖啡馆（猪肉汤饭胡同、田浦咖啡街、烤肉、小麦冷面等），附带实拍照片与地图路线。",tw:"查看從 LAONSTAY 西面步行可達的18家精選在地餐廳與咖啡廳（豬肉湯飯胡同、田浦咖啡街、烤肉、小麥冷麵等），附帶實拍照片與地圖路線。",jp:"デジクッパ通り、田浦カフェ通り、地元人気の焼肉・ミルミョンなど、ラオンステイ西面から徒歩で行ける厳選グルメ18店舗を写真と地図でご案内します。"},
-          highlights:{kr:["돼지국밥 & 밀면 로컬 노포","전포카페거리 브런치 & 디저트","숙소 기준 도보 위치 및 지도 연동"],en:["Local Dwaeji Gukbap & Milmyeon spots","Jeonpo Cafe Street brunch & desserts","Interactive map & walking info from the stay"],cn:["本地特色猪肉汤饭与小麦冷面","田浦咖啡街早午餐与甜品","住宿出发步行位置与地图联动"],tw:["在地特色豬肉湯飯與小麥冷麵","田浦咖啡街早午餐與甜點","住宿出發步行位置與地圖連動"],jp:["地元名物のデジクッパ＆ミルミョン","田浦カフェ通りのブランチ＆スイーツ","宿からの徒歩アクセス＆地図連携"]},
-          btn:{kr:"서면·전포 맛집 앱 열기 ↗",en:"Open Seomyeon Food Guide ↗",cn:"打开西面美食指南应用 ↗",tw:"開啟西面美食指南應用 ↗",jp:"西面グルメガイドを開く ↗"}
-        }
-      },
-      {
-        num:"05",icon:"festival",feat:1,
-        label:{kr:"부산 축제",en:"Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},
-        title:{kr:"부산 축제 (GitHub 연동)",en:"Busan Festivals (GitHub)",cn:"釜山庆典 (GitHub)",tw:"釜山慶典 (GitHub)",jp:"釜山祭り (GitHub)"},
-        d:{type:"festival"}
-      },
-      {
-        num:"06",icon:"ac",
-        label:{kr:"냉난방기",en:"A/C & Heat",cn:"空调地暖",tw:"冷暖氣機",jp:"冷暖房"},
-        title:{kr:"냉난방기 이용법",en:"A/C & Heating Guide",cn:"空调使用方法",tw:"冷暖氣機使用方法",jp:"冷暖房の使い方"},
-        d:{
-          type:"ac",
-          pTitle:{kr:"리모컨 주요 버튼 안내",en:"Main Controller Buttons",cn:"控制器主要按钮",tw:"遙控器主要按鈕",jp:"リモコン主要ボタン"},
-          btns:{
-            kr:[["①","전원(주황)",1],["②","모드",0],["③","온도 (+/-)",0]],
-            en:[["①","Power",1],["②","Mode",0],["③","Temp (+/-)",0]],
-            cn:[["①","电源(橙色)",1],["②","模式",0],["③","温度 (+/-)",0]],
-            tw:[["①","電源(橘色)",1],["②","模式",0],["③","溫度 (+/-)",0]],
-            jp:[["①","電源",1],["②","モード",0],["③","温度 (+/-)",0]]
-          },
-          steps:{
-            kr:["① 전원 버튼(주황색 아이콘): 전원을 켜거나 끕니다.","② 모드: 냉방, 난방, 제습, 송풍, 자동 등을 변경합니다.","③ 온도 (+/-): 희망 온도를 올리거나 내립니다."],
-            en:["① Power button (orange icon): Turns the A/C on or off.","② Mode: Switch Cooling, Heating, Dehumidify, Fan, Auto.","③ Temperature (+/-): Raise or lower desired temperature."],
-            cn:["① 电源按钮（橙色图标）：开启或关闭空调。","② 模式：切换制冷、供暖、除湿、送风、自动等。","③ 温度（+/-）：调节所需温度。"],
-            tw:["① 電源按鈕（橘色圖示）：開啟或關閉冷暖氣。","② 模式：切換冷氣、暖氣、除濕、送風、自動等。","③ 溫度（+/-）：調高或調低所需溫度。"],
-            jp:["① 電源ボタン（オレンジ色）：オン・オフを切り替えます。","② モード：冷房・暖房・除湿・送風・自動などを変更します。","③ 温度（+/-）：希望温度を上げ下げします。"]
-          },
-          note:{kr:"위 3가지 버튼만으로 조작해 주세요.",en:"Please operate using only the three buttons above.",cn:"请仅使用上述三个按钮进行操作。",tw:"請僅使用上述三個按鈕進行操作。",jp:"上記の3つのボタンのみで操作してください。"}
-        }
-      },
-      {
-        num:"07",icon:"induction",
-        label:{kr:"인덕션",en:"Induction",cn:"电磁炉",tw:"電磁爐",jp:"IH調理器"},
-        title:{kr:"인덕션 이용법",en:"Induction Cooktop",cn:"电磁炉使用方法",tw:"電磁爐使用方法",jp:"IH調理器の使い方"},
-        d:{
-          type:"induction",
-          keys:{
-            kr:["전원 (Power)","좌측 화구","타이머","우측 화구","일시정지","잠금 (3초)"],
-            en:["Power","Left Burner","Timer","Right Burner","Pause","Lock (3 sec)"],
-            cn:["电源","左侧炉头","定时","右侧炉头","暂停","锁定 (3秒)"],
-            tw:["電源","左側爐口","定時","右側爐口","暫停","鎖定 (3秒)"],
-            jp:["電源","左バーナー","タイマー","右バーナー","一時停止","ロック (3秒)"]
-          },
-          steps:{
-            kr:["전원 켜기: 전원 버튼을 길게 터치하여 잠금 버튼을 활성화합니다.","잠금 해제: 잠금 버튼을 길게 터치해 해제하면 전원 버튼이 점멸합니다.","가동 시작: 전원 버튼을 다시 길게 터치하여 전원을 켭니다.","화력 조절: 사용할 화구의 + 버튼으로 켜고 - 버튼으로 조절합니다.","전원 끄기: 전원 버튼을 길게 터치해 끕니다. (잠시 LED가 점멸합니다.)"],
-            en:["Activate: Hold Power to light up the Lock button.","Unlock: Hold Lock until Power blinks.","Power On: Hold Power to turn on the cooktop.","Heat Control: Touch + to start and - to adjust heat.","Power Off: Hold Power. The LED blinks briefly afterward."],
-            cn:["激活：长按电源键以激活锁定键。","解锁：长按锁定键解锁，电源键会闪烁。","开机：再次长按电源键开机。","火力调节：轻触对应炉头的 + 键开启，- 键调小火力。","关机：长按电源键关机（指示灯会闪烁一段时间）。"],
-            tw:["啟動：長按電源鍵以啟用鎖定鍵。","解鎖：長按鎖定鍵解鎖，電源鍵會閃爍。","開機：再次長按電源鍵開啟電源。","火力調節：輕觸欲使用爐口的 + 鍵開啟，- 鍵調小火力。","關機：長按電源鍵關閉電源（指示燈會短暫閃爍）。"],
-            jp:["起動準備：電源ボタンを長押ししロックを点灯させます。","ロック解除：ロックボタンを長押しすると電源が点滅します。","電源オン：電源ボタンを長押しして電源を入れます。","火力調整：使うバーナーの + で開始し - で調整します。","電源オフ：電源ボタンを長押しします（しばらくLEDが点滅します）。"]
-          }
-        }
-      },
-      {
-        num:"08",icon:"footbath",
-        label:{kr:"족욕탕",en:"Foot Bath",cn:"泡脚池",tw:"足浴池",jp:"足湯"},
-        title:{kr:"족욕탕 사용법",en:"Foot Bath Guide",cn:"足浴池使用指南",tw:"足浴池使用指南",jp:"足湯の使い方"},
-        d:{
-          type:"bullets",
-          h:{kr:"힐링 족욕 안내",en:"Relaxing Foot Bath",cn:"舒缓足浴指南",tw:"舒緩足浴指南",jp:"ヒーリング足湯のご案内"},
-          list:{
-            kr:["배수 마개를 막고 온수를 받아주세요.","사용 후 마개를 열어 물을 완전히 빼주세요."],
-            en:["Close the drain stopper and fill with warm water.","Open the stopper and drain all water after use."],
-            cn:["塞住排水塞，注入温水。","使用完毕后请打开塞子排干水。"],
-            tw:["塞住排水塞並注入溫水。","使用完畢後請拔開塞子將水完全排乾。"],
-            jp:["排水栓をしてお湯をためてください。","ご利用後は栓を抜いてしっかり排水してください。"]
-          }
-        }
-      },
-      {
-        num:"09",icon:"coffee",
-        label:{kr:"커피포트",en:"Coffee Pot",cn:"咖啡壶",tw:"快煮壺",jp:"コーヒーポット"},
-        title:{kr:"커피포트 사용법",en:"Coffee Pot Guide",cn:"咖啡壶使用方法",tw:"快煮壺使用方法",jp:"コーヒーポットの使い方"},
-        d:{
-          type:"steps",
-          h:{kr:"간단 사용 순서",en:"How to Operate",cn:"操作步骤",tw:"操作步驟",jp:"操作手順"},
-          list:{
-            kr:["전원: 원형 버튼을 한 번 눌러 전원을 켭니다.","온도 설정: 원형 버튼을 돌려 희망 온도를 맞춥니다.","가열 시작: 원형 버튼을 한 번 더 눌러 가열을 시작합니다."],
-            en:["Power: Press the round button once to turn on.","Temperature: Turn the round dial to set temperature.","Heating: Press the round button once more to heat."],
-            cn:["电源：按一次圆形按钮即可开机。","温度设置：旋转圆形按钮设置所需温度。","开始加热：再次按下圆形按钮开始加热。"],
-            tw:["電源：按一下圓形按鈕即可開啟電源。","溫度設定：旋轉圓形按鈕設定所需溫度。","開始加熱：再按一下圓形按鈕開始加熱。"],
-            jp:["電源：丸いボタンを一度押して電源を入れます。","温度設定：丸いボタンを回して希望温度を設定します。","加熱開始：もう一度丸いボタンを押すと加熱が始まります。"]
-          }
-        }
-      },
-      {
-        num:"10",icon:"microwave",
-        label:{kr:"전자레인지",en:"Microwave",cn:"微波炉",tw:"微波爐",jp:"電子レンジ"},
-        title:{kr:"전자레인지 사용법",en:"Microwave Guide",cn:"微波炉使用方法",tw:"微波爐使用方法",jp:"電子レンジの使い方"},
-        d:{
-          type:"microwave",
-          warn:{kr:"주의: 컵라면, 알루미늄 호일, 금속 용기, 껍질 있는 달걀은 절대 넣지 마세요!",en:"Warning: NEVER put cup noodles, aluminum foil, metal containers, or eggs with shells inside!",cn:"注意：切勿放入杯面、铝箔纸、金属容器或带壳鸡蛋！",tw:"注意：切勿放入泡麵碗、鋁箔紙、金屬容器或帶殼雞蛋！",jp:"注意：カップ麺、アルミホイル、金属容器、殻付き卵は絶対に入れないでください！"},
-          qH:{kr:"빠른 사용 순서",en:"Quick Start",cn:"快速操作步骤",tw:"快速操作步驟",jp:"簡単操作手順"},
-          qList:{
-            kr:["출력 설정: ① 버튼을 한 번 눌러 P100 (700W)으로 설정합니다.","시간 설정: ⑤ 다이얼을 시계 방향으로 돌려 시간을 맞춥니다.","조리 시작: ③ 버튼을 한 번 눌러 조리를 시작합니다."],
-            en:["Output: Press ① once to select P100 (700W).","Time: Turn dial ⑤ clockwise to set time.","Start: Press ③ once to start heating."],
-            cn:["输出设置：按一次 ① 按钮设置为 P100 (700W)。","时间设置：顺时针旋转 ⑤ 旋钮设定时间。","开始烹饪：按一次 ③ 按钮开始加热。"],
-            tw:["火力設定：按一下 ① 按鈕設定為 P100 (700W)。","時間設定：順時針旋轉 ⑤ 旋鈕設定時間。","開始烹調：按一下 ③ 按鈕開始加熱。"],
-            jp:["出力設定：① を一度押して P100 (700W) に設定します。","時間設定：⑤ ダイヤルを時計回りに回して時間を設定します。","調理開始：③ を一度押して加熱を始めます。"]
-          },
-          bH:{kr:"버튼별 기능 안내",en:"Button Guide",cn:"按钮功能说明",tw:"按鈕功能說明",jp:"各ボタンの機能"},
-          bList:{
-            kr:["① 출력설정: 데우기 강도 조절 (700W, 500W 등)","② 예약 / 시간 / 해동: 조리 예약 및 냉동식품 해동","③ 조리시작 / +10초: 시작 및 누를 때마다 +10초","④ 정지 / 취소: 일시 정지 또는 설정 취소","⑤ 자동조리 선택 & 다이얼: 메뉴·시간·무게 조절"],
-            en:["① Power Level: Adjust power (700W, 500W, etc.)","② Timer / Defrost: Schedule or defrost frozen food","③ Start / +10s: Start or add 10 seconds per press","④ Stop / Cancel: Pause or cancel settings","⑤ Auto Cook / Dial: Menu, time and weight"],
-            cn:["① 输出设置：调节加热强度（700W、500W等）","② 预约/时间/解冻：预约及解冻冷冻食品","③ 开始/+10秒：开始加热，每按一次增加10秒","④ 停止/取消：暂停或取消设置","⑤ 自动菜单/旋钮：选择菜单或调节时间与重量"],
-            tw:["① 火力設定：調節加熱強度（700W、500W 等）","② 預約/時間/解凍：預約烹調及冷凍食品解凍","③ 開始/+10秒：開始加熱，每按一次增加 10 秒","④ 停止/取消：暫停或取消設定","⑤ 自動菜單/旋鈕：選擇菜單或調節時間與重量"],
-            jp:["① 出力設定：温め強度調整（700W、500Wなど）","② 予約/時間/解凍：予約・冷凍食品の解凍","③ 調理開始/+10秒：開始、押すたびに+10秒","④ 停止/取消：一時停止・設定取消","⑤ 自動メニュー/ダイヤル：メニュー・時間・重さ調整"]
-          }
-        }
-      },
-      {
-        num:"11",icon:"laundry",
-        label:{kr:"세탁·건조",en:"Washer/Dryer",cn:"洗衣·烘干",tw:"洗衣·烘乾",jp:"洗濯・乾燥"},
-        title:{kr:"세탁기 & 건조기",en:"Washing Machine & Dryer",cn:"洗衣机与烘干机",tw:"洗衣機與烘衣機",jp:"洗濯機・乾燥機"},
-        d:{
-          type:"laundry",
-          wH:{kr:"세탁기 (아래쪽 기계)",en:"Washing Machine (Lower Unit)",cn:"洗衣机（下机）",tw:"洗衣機（下方機台）",jp:"洗濯機（下部）"},
-          wList:{
-            kr:["전원 켜기: 전원 버튼을 길게 터치합니다.","코스 선택: 다이얼을 돌려 코스를 고릅니다.","세탁 시작: 시작 버튼을 길게 터치합니다."],
-            en:["Turn On: Hold the power button.","Select Course: Turn the dial to choose a cycle.","Start Washing: Hold the start button."],
-            cn:["开启电源：长按电源键开机。","选择程序：转动旋钮选择洗衣程序。","开始洗衣：长按启动按钮开始洗衣。"],
-            tw:["開啟電源：長按電源鍵開機。","選擇行程：轉動旋鈕選擇洗衣模式。","開始洗衣：長按啟動按鈕開始洗衣。"],
-            jp:["電源オン：電源ボタンを長押しします。","コース選択：ダイヤルを回してコースを選びます。","洗濯開始：スタートボタンを長押しします。"]
-          },
-          dH:{kr:"건조기 (위쪽 기계)",en:"Dryer (Upper Unit)",cn:"烘干机（上机）",tw:"烘衣機（上方機台）",jp:"乾燥機（上部）"},
-          dList:{
-            kr:["전원 켜기: 전원 버튼을 길게 터치합니다.","코스 선택: 다이얼을 돌려 코스를 고릅니다.","건조 시작: 시작 버튼을 길게 터치합니다."],
-            en:["Turn On: Hold the power button.","Select Course: Turn the dial to choose a cycle.","Start Drying: Hold the start button."],
-            cn:["开启电源：长按电源键开机。","选择程序：转动旋钮选择烘干程序。","开始烘干：长按启动按钮开始烘干。"],
-            tw:["開啟電源：長按電源鍵開機。","選擇行程：轉動旋鈕選擇烘衣模式。","開始烘衣：長按啟動按鈕開始烘衣。"],
-            jp:["電源オン：電源ボタンを長押しします。","コース選択：ダイヤルを回してコースを選びます。","乾燥開始：スタートボタンを長押しします。"]
-          }
-        }
-      },
-      {
-        num:"12",icon:"checkout",
-        label:{kr:"퇴실 준비",en:"Check-out",cn:"退房准备",tw:"退房準備",jp:"退室準備"},
-        title:{kr:"퇴실 준비 안내",en:"Check-out Checklist",cn:"退房前确认事项",tw:"退房前確認事項",jp:"退室前の準備"},
-        d:{
-          type:"checklist",
-          h:{kr:"퇴실 전 체크리스트",en:"Before You Leave",cn:"退房前请确认",tw:"退房前請確認",jp:"退室前のチェック"},
-          list:{
-            kr:["사용하신 식기와 컵은 설거지해 주세요.","쓰레기는 분리수거하여 현관 신발장 옆 쓰레기통에 모아 주세요.","사용하신 조명과 냉·난방기 등 전자제품의 전원을 꺼 주세요.","퇴실 시 현관문이 잘 잠겼는지 확인해 주세요."],
-            en:["Please wash all used dishes and cups.","Please separate trash and place it in the bins next to the shoe cabinet at the entrance.","Please turn off all lights, A/C & heating, and other electronics.","Please check that the front door is securely locked when leaving."],
-            cn:["请清洗用过的餐具和杯子。","请做好垃圾分类，并收集到玄关鞋柜旁的垃圾桶内。","请关闭照明、空调地暖等所有电器电源。","退房时请确认大门是否已锁好。"],
-            tw:["請清洗使用過的餐具與杯子。","請做好垃圾分類，並集中放置於玄關鞋櫃旁的垃圾桶內。","請關閉照明、冷暖氣等所有電器電源。","退房時請確認大門是否已確實上鎖。"],
-            jp:["ご使用になった食器やコップは洗ってください。","ゴミは分別して、玄関の下駄箱横のゴミ箱にまとめてください。","照明や冷暖房などの電化製品の電源をお切りください。","退室の際は、玄関のドアがしっかり施錠されているかご確認ください。"]
-          }
-        }
-      },
-      {
-        num:"13",icon:"luggage",
-        label:{kr:"짐보관실",en:"Luggage",cn:"行李寄存",tw:"行李寄放",jp:"荷物預かり"},
-        title:{kr:"짐보관실 이용",en:"Luggage Storage",cn:"行李寄存服务",tw:"行李寄放服務",jp:"荷物預かりのご案内"},
-        d:{
-          type:"luggage",
-          list:{
-            kr:["1층과 3층 계단에 자물쇠를 이용해서 보관해 주세요.","귀중품은 직접 휴대·보관하시기 바랍니다."],
-            en:["Please store your luggage on the 1st and 3rd floor stairs using the lock.","Please keep all valuables with you."],
-            cn:["请使用锁具将行李存放在一楼和三楼楼梯处。","贵重物品请自行随身保管。"],
-            tw:["請使用密碼鎖將行李寄放於 1 樓與 3 樓樓梯間。","貴重物品請自行隨身攜帶保管。"],
-            jp:["1階と3階の階段に鍵を使って保管してください。","貴重品はお客様ご自身で管理をお願いいたします。"]
-          }
-        }
-      },
-      {
-        num:"14",icon:"rules",
-        label:{kr:"이용 규정",en:"House Rules",cn:"住宿规则",tw:"住宿規範",jp:"利用規約"},
-        title:{kr:"이용 규정",en:"House Rules",cn:"住宿规则",tw:"住宿規範",jp:"利用規約"},
-        d:{
-          type:"rules",
-          list:{
-            kr:[["🚭","전 객실 금연 (위반 시 특수청소비 부과)"],["🐾","반려동물 입실 불가"]],
-            en:[["🚭","Non-smoking in all areas (special cleaning fee applies)"],["🐾","Pets are not allowed"]],
-            cn:[["🚭","全馆禁烟（违者将收取特殊清洁费）"],["🐾","禁止携带宠物入住"]],
-            tw:[["🚭","全館禁菸（違者將收取特殊清潔費）"],["🐾","禁止攜帶寵物入住"]],
-            jp:[["🚭","全室禁煙（違反時は特殊清掃費用を請求いたします）"],["🐾","ペットの同伴は不可です"]]
-          }
-        }
-      },
-      {
-        num:"15",icon:"contact",emg:1,
-        label:{kr:"비상 연락",en:"Contact",cn:"紧急联系",tw:"緊急聯絡",jp:"緊急連絡"},
-        title:{kr:"비상 연락처 & 인사",en:"Emergency Contact",cn:"紧急联系方式",tw:"緊急聯絡方式",jp:"緊急連絡先"},
-        d:{
-          type:"contact",
-          h:{kr:"Thank you & Have a Nice Stay!",en:"Thank you & Have a Nice Stay!",cn:"感谢您的入住！",tw:"感謝您的入住！",jp:"ご滞在ありがとうございます！"},
-          msg:{kr:"편안하고 행복한 여행 되시길 바랍니다. 긴급한 도움이 필요하시면 하단의 비상 연락처로 연락해 주세요.",en:"We wish you a wonderful and relaxing stay. Please contact us using the emergency number below if you need urgent assistance.",cn:"祝您度过一段愉快舒适的时光。如需紧急帮助，请联系下方的紧急电话。",tw:"祝您度過一段愉快舒適的時光。如需緊急協助，請聯繫下方的緊急聯絡電話。",jp:"快適で素敵なご滞在になりますように。緊急のご用件は下部の緊急連絡先までご連絡ください。"}
-        }
-      }
+      { num:"01",icon:"checkin",label:{kr:"체크인·아웃",en:"Check-in/Out",cn:"入退房",tw:"入住·退房",jp:"入退室"},title:{kr:"체크인 & 체크아웃",en:"Check-in & Check-out",cn:"入住与退房",tw:"入住與退房",jp:"チェックイン・アウト"},d:{type:"checkin",inL:{kr:"체크인",en:"Check-in",cn:"入住",tw:"入住",jp:"チェックイン"},inT:{kr:"오후 4:00",en:"4:00 PM",cn:"下午 4:00",tw:"下午 4:00",jp:"午後 4:00"},inN:{kr:"도어락 비밀번호 문자 발송",en:"Door code sent via SMS",cn:"门锁密码将通过短信发送",tw:"門鎖密碼將透過簡訊發送",jp:"暗証番号はメッセージで送信"},outL:{kr:"체크아웃",en:"Check-out",cn:"退房",tw:"退房",jp:"チェックアウト"},outT:{kr:"오전 11:00",en:"11:00 AM",cn:"上午 11:00",tw:"上午 11:00",jp:"午前 11:00"},outN:{kr:"퇴실 시간 준수 부탁드립니다.",en:"Please strictly respect check-out time.",cn:"为了下一位客人的入住，请准时退房。",tw:"為了下一位房客的入住，請準時退房。",jp:"時間厳守をお願いいたします。"}}},
+      { num:"02",icon:"wifi",label:{kr:"Wi-Fi·TV",en:"Wi-Fi & TV",cn:"Wi-Fi·电视",tw:"Wi-Fi·電視",jp:"Wi-Fi・TV"},title:{kr:"Wi-Fi 및 TV 미러링",en:"Wi-Fi & TV Mirroring",cn:"Wi-Fi 与电视镜像",tw:"Wi-Fi 與電視鏡像",jp:"Wi-Fi とテレビミラーリング"},d:{type:"wifi",tvH:{kr:"TV 미러링 사용법",en:"How to Use TV Mirroring",cn:"电视镜像使用方法",tw:"電視鏡像使用方法",jp:"テレビミラーリングの使い方"},steps:{kr:["와이파이에 연결합니다.","휴대폰에 Google Home 앱을 설치합니다.","Google Home 앱에서 TV를 선택합니다.","화면 전송 버튼을 누릅니다.","연결을 승인하면 휴대폰 화면이 TV에 나타납니다."],en:["Connect Wi-Fi.","Install Google Home.","Select TV.","Tap Cast.","Approve."],cn:["连接Wi-Fi。","安装Google Home。","选择电视。","点击投屏。","确认连接。"],tw:["連線Wi-Fi。","安裝Google Home。","選擇電視。","點擊投屏。","確認連線。"],jp:["Wi-Fi接続。","Google Home導入。","テレビ選択。","キャスト。","承認。"]}}},
+      { num:"03",icon:"directions",label:{kr:"오시는 길",en:"Directions",cn:"交通指南",tw:"交通指南",jp:"アクセス"},title:{kr:"오시는 길",en:"Directions",cn:"交通路线",tw:"交通路線",jp:"アクセス"},d:{type:"directions",addrH:{kr:"숙소 주소 & 지도",en:"Address & Maps",cn:"地址与地图",tw:"地址與地圖",jp:"住所＆地図"},jibunL:{kr:"지번 주소",en:"Lot Address",cn:"地番地址",tw:"地番地址",jp:"地番住所"},roadL:{kr:"도로명 참고",en:"Road Address",cn:"道路名",tw:"道路名",jp:"道路名"},naverBtn:{kr:"네이버지도 ↗",en:"Naver Map ↗",cn:"Naver ↗",tw:"Naver ↗",jp:"NAVER ↗"},googleBtn:{kr:"구글지도 ↗",en:"Google Maps ↗",cn:"Google ↗",tw:"Google ↗",jp:"Google ↗"},walkH:{kr:"서면역 4번 출구 도보",en:"From Exit 4",cn:"4号口步行",tw:"4號口步行",jp:"4番出口徒歩"},walkTag:{kr:"약 3~5분",en:"3–5 min",cn:"3~5分",tw:"3~5分",jp:"3〜5分"},walkSteps:{kr:["서면역 4번 출구로 나옵니다.","중앙대로 722-2 방면으로 이동합니다.","부전동 156-51 입구를 확인합니다."],en:["Exit 4.","Head to 722-2.","Find entrance."],cn:["出4号口。","向722-2走。","确认入口。"],tw:["出4號口。","往722-2走。","確認入口。"],jp:["4番出口へ。","722-2方面へ。","入口確認。"]},fromAirDiv:{kr:"김해공항",en:"Airport",cn:"机场",tw:"機場",jp:"空港"},lrtH:{kr:"경전철+2호선",en:"LRT+Line 2",cn:"轻轨+2号线",tw:"輕軌+2號線",jp:"軽電鉄+2号線"},lrtTag:{kr:"약 35~40분",en:"35–40 min",cn:"35~40分",tw:"35~40分",jp:"35〜40分"},lrtSteps:{kr:["공항역 탑승","사상역 환승","서면역 하차"],en:["Board","Transfer","Exit Seomyeon"],cn:["乘车","换乘","下车"],tw:["乘車","轉乘","下車"],jp:["乗車","乗換","下車"]},limoH:{kr:"리무진",en:"Limousine",cn:"大巴",tw:"巴士",jp:"リムジン"},limoTag:{kr:"6,000원",en:"6,000 KRW",cn:"6,000韩元",tw:"6,000韓元",jp:"6,000W"},limoList:{kr:["공항리무진 2번 탑승"],en:["Line 2"],cn:["2号线"],tw:["2號線"],jp:["2番"]},airTaxiH:{kr:"택시",en:"Taxi",cn:"出租车",tw:"計程車",jp:"タクシー"},airTaxiTag:{kr:"약 2만원",en:"~20,000 KRW",cn:"约2万",tw:"約2萬",jp:"約2万W"},airTaxiList:{kr:["주소 제시"],en:["Show address"],cn:["出示地址"],tw:["出示地址"],jp:["住所提示"]},fromTrainDiv:{kr:"부산역",en:"Busan Sta.",cn:"釜山站",tw:"釜山站",jp:"釜山駅"},subH:{kr:"지하철 1호선",en:"Line 1",cn:"1号线",tw:"1號線",jp:"1号線"},subTag:{kr:"약 15~20분",en:"15–20 min",cn:"15~20分",tw:"15~20分",jp:"15〜20分"},subSteps:{kr:["노포 방면 6정거장 이동"],en:["6 stops to Seomyeon"],cn:["6站到西面"],tw:["6站到西面"],jp:["6駅で西面"]},taxiH:{kr:"택시",en:"Taxi",cn:"出租车",tw:"計程車",jp:"タクシー"},taxiTag:{kr:"약 15~25분",en:"15–25 min",cn:"15~25分",tw:"15~25分",jp:"15〜25分"},taxiList:{kr:["주소 제시"],en:["Show address"],cn:["出示地址"],tw:["出示地址"],jp:["住所提示"]},note:{kr:"서면역 4번 출구 인근",en:"Near Exit 4",cn:"4号口附近",tw:"4號口附近",jp:"4番出口近く"}}},
+      { num:"04",icon:"food",feat:1,label:{kr:"맛집 가이드",en:"Food Guide",cn:"美食指南",tw:"美食指南",jp:"グルメガイド"},title:{kr:"서면·전포 맛집 지도",en:"Seomyeon Food Map",cn:"西面美食地图",tw:"西面美食地圖",jp:"西面グルメマップ"},d:{type:"food",h:{kr:"라온스테이 추천 맛집 18곳",en:"18 Curated Spots",cn:"18家严选餐厅",tw:"18家嚴選餐廳",jp:"厳選18店舗"},desc:{kr:"돼지국밥, 전포카페거리 등 도보 맛집 안내",en:"Walking guide near LAONSTAY",cn:"步行可达美食",tw:"步行可達美食",jp:"徒歩グルメ案内"},highlights:{kr:["로컬 노포","카페거리","지도 연동"],en:["Local spots","Cafes","Maps"],cn:["老字号","咖啡街","地图"],tw:["老字號","咖啡街","地圖"],jp:["老舗","カフェ","地図"]},btn:{kr:"서면·전포 맛집 앱 열기 ↗",en:"Open Food App ↗",cn:"打开美食应用 ↗",tw:"開啟美食應用 ↗",jp:"グルメアプリを開く ↗"}}},
+      { num:"05",icon:"festival",feat:1,label:{kr:"부산 축제",en:"Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},title:{kr:"부산 축제 (festival 저장소)",en:"Busan Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},d:{type:"festival"}},
+      { num:"06",icon:"ac",label:{kr:"냉난방기",en:"A/C",cn:"空调",tw:"冷暖氣",jp:"冷暖房"},title:{kr:"냉난방기 이용법",en:"A/C Guide",cn:"空调",tw:"冷暖氣",jp:"冷暖房"},d:{type:"ac",pTitle:{kr:"주요 버튼",en:"Buttons",cn:"按键",tw:"按鍵",jp:"ボタン"},btns:{kr:[["①","전원",1],["②","모드",0],["③","온도",0]],en:[["①","Power",1],["②","Mode",0],["③","Temp",0]],cn:[["①","电源",1],["②","模式",0],["③","温度",0]],tw:[["①","電源",1],["②","模式",0],["③","溫度",0]],jp:[["①","電源",1],["②","モード",0],["③","温度",0]]},steps:{kr:["전원","모드","온도"],en:["Power","Mode","Temp"],cn:["电源","模式","温度"],tw:["電源","模式","溫度"],jp:["電源","モード","温度"]},note:{kr:"3개 버튼만 사용",en:"Use 3 buttons",cn:"用3键",tw:"用3鍵",jp:"3ボタンのみ"}}},
+      { num:"07",icon:"induction",label:{kr:"인덕션",en:"Induction",cn:"电磁炉",tw:"電磁爐",jp:"IH"},title:{kr:"인덕션 이용법",en:"Induction",cn:"电磁炉",tw:"電磁爐",jp:"IH"},d:{type:"induction",keys:{kr:["전원","좌","타이머","우","정지","잠금"],en:["Power","L","Timer","R","Pause","Lock"],cn:["电源","左","定时","右","暂停","锁定"],tw:["電源","左","定時","右","暫停","鎖定"],jp:["電源","左","タイマー","右","停止","ロック"]},steps:{kr:["길게 눌러 잠금 해제 후 사용"],en:["Hold to unlock & use"],cn:["长按解锁后使用"],tw:["長按解鎖後使用"],jp:["長押し解除して使用"]}}},
+      { num:"08",icon:"footbath",label:{kr:"족욕탕",en:"Foot Bath",cn:"泡脚",tw:"足浴",jp:"足湯"},title:{kr:"족욕탕",en:"Foot Bath",cn:"泡脚",tw:"足浴",jp:"足湯"},d:{type:"bullets",h:{kr:"이용 안내",en:"Guide",cn:"说明",tw:"說明",jp:"案内"},list:{kr:["마개 닫고 온수 사용 후 배수"],en:["Close drain, fill, drain after"],cn:["关塞注水后排水"],tw:["關塞注水後排水"],jp:["栓をして給湯後排水"]}}},
+      { num:"09",icon:"coffee",label:{kr:"커피포트",en:"Kettle",cn:"电水壶",tw:"快煮壺",jp:"ケトル"},title:{kr:"커피포트",en:"Kettle",cn:"电水壶",tw:"快煮壺",jp:"ケトル"},d:{type:"steps",h:{kr:"사용법",en:"Steps",cn:"步骤",tw:"步驟",jp:"手順"},list:{kr:["전원 → 온도 → 가열"],en:["Power → Temp → Heat"],cn:["电源→温度→加热"],tw:["電源→溫度→加熱"],jp:["電源→温度→加熱"]}}},
+      { num:"10",icon:"microwave",label:{kr:"전자레인지",en:"Microwave",cn:"微波炉",tw:"微波爐",jp:"レンジ"},title:{kr:"전자레인지",en:"Microwave",cn:"微波炉",tw:"微波爐",jp:"レンジ"},d:{type:"microwave",warn:{kr:"금속·컵라면·껍질 달걀 금지",en:"No metal/cups/eggs",cn:"禁金属/杯面/蛋",tw:"禁金屬/泡麵/蛋",jp:"金属・卵禁止"},qH:{kr:"사용법",en:"Steps",cn:"步骤",tw:"步驟",jp:"手順"},qList:{kr:["출력 → 시간 → 시작"],en:["Power → Time → Start"],cn:["火力→时间→开始"],tw:["火力→時間→開始"],jp:["出力→時間→開始"]},bH:{kr:"버튼",en:"Keys",cn:"键",tw:"鍵",jp:"キー"},bList:{kr:["①출력 ②예약 ③시작 ④정지 ⑤다이얼"],en:["1Power 2Timer 3Start 4Stop 5Dial"],cn:["1火力2定时3开始4停止5旋钮"],tw:["1火力2定時3開始4停止5旋鈕"],jp:["1出力2予約3開始4停止5ダイヤル"]}}},
+      { num:"11",icon:"laundry",label:{kr:"세탁·건조",en:"Laundry",cn:"洗衣",tw:"洗衣",jp:"洗濯"},title:{kr:"세탁기·건조기",en:"Laundry",cn:"洗衣",tw:"洗衣",jp:"洗濯"},d:{type:"laundry",wH:{kr:"세탁기",en:"Washer",cn:"洗衣机",tw:"洗衣機",jp:"洗濯機"},wList:{kr:["전원 → 코스 → 시작"],en:["Power → Course → Start"],cn:["电源→程序→开始"],tw:["電源→行程→開始"],jp:["電源→コース→開始"]},dH:{kr:"건조기",en:"Dryer",cn:"烘干机",tw:"烘衣機",jp:"乾燥機"},dList:{kr:["전원 → 코스 → 시작"],en:["Power → Course → Start"],cn:["电源→程序→开始"],tw:["電源→行程→開始"],jp:["電源→コース→開始"]}}},
+      { num:"12",icon:"checkout",label:{kr:"퇴실 준비",en:"Check-out",cn:"退房",tw:"退房",jp:"退室"},title:{kr:"퇴실 체크리스트",en:"Checklist",cn:"清单",tw:"清單",jp:"チェック"},d:{type:"checklist",h:{kr:"퇴실 전 확인",en:"Before Leave",cn:"确认",tw:"確認",jp:"確認"},list:{kr:["설거지","분리수거","전원 차단","문단속"],en:["Dishes","Trash","Power","Lock"],cn:["洗碗","垃圾","断电","锁门"],tw:["洗碗","垃圾","斷電","鎖門"],jp:["食器","ゴミ","消灯","施錠"]}}},
+      { num:"13",icon:"luggage",label:{kr:"짐보관실",en:"Luggage",cn:"行李",tw:"行李",jp:"荷物"},title:{kr:"짐보관실",en:"Luggage",cn:"行李",tw:"行李",jp:"荷物"},d:{type:"luggage",list:{kr:["1층·3층 계단 자물쇠 보관"],en:["1F/3F stairs with lock"],cn:["1/3楼楼梯锁存"],tw:["1/3樓樓梯鎖存"],jp:["1・3階階段に保管"]}}},
+      { num:"14",icon:"rules",label:{kr:"이용 규정",en:"Rules",cn:"规定",tw:"規定",jp:"規約"},title:{kr:"이용 규정",en:"Rules",cn:"规定",tw:"規定",jp:"規約"},d:{type:"rules",list:{kr:[["🚭","전 객실 금연"],["🐾","반려동물 불가"]],en:[["🚭","No smoking"],["🐾","No pets"]],cn:[["🚭","禁烟"],["🐾","禁宠"]],tw:[["🚭","禁菸"],["🐾","禁寵"]],jp:[["🚭","禁煙"],["🐾","ペット不可"]]}}},
+      { num:"15",icon:"contact",emg:1,label:{kr:"비상 연락",en:"Contact",cn:"联系",tw:"聯絡",jp:"連絡"},title:{kr:"비상 연락처",en:"Contact",cn:"联系",tw:"聯絡",jp:"連絡"},d:{type:"contact",h:{kr:"Thank you!",en:"Thank you!",cn:"谢谢！",tw:"謝謝！",jp:"ありがとう！"},msg:{kr:"긴급 시 하단 번호로 연락해 주세요.",en:"Call below if urgent.",cn:"紧急请拨打下方电话。",tw:"緊急請撥打下方電話。",jp:"緊急時は下へご連絡ください。"}}}
     ];
 
     let lang = "kr", idx = -1, isOpen = false, toastTimer = null;
     let checked = [false, false, false, false];
-    let festivalCache = { status: "idle", format: FESTIVAL_FORMAT, data: null };
+    let festivalState = { status: "idle", url: "", kind: "", data: null, tried: [] };
     try {
       const saved = JSON.parse(localStorage.getItem("laon_chk_v2"));
       if (Array.isArray(saved) && saved.length === 4) checked = saved;
     } catch (_) {}
-
     const $ = id => document.getElementById(id);
 
-    function escapeHtml(s) {
+    function esc(s) {
       return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
-    function heroFallback(img) {
-      const d = document.createElement("div");
-      d.className = "hero-fallback";
-      d.innerHTML = "<strong>라온스테이 서면</strong><span>1795439305801.png 파일을 index.html과 같은 폴더에 올려주세요.</span>";
-      img.replaceWith(d);
+    async function tryPagesIframe() {
+      try {
+        const res = await fetch(FESTIVAL_PAGES_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          festivalState = { status: "loaded", url: FESTIVAL_PAGES_URL, kind: "iframe", data: null, tried: festivalState.tried };
+          return true;
+        }
+        festivalState.tried.push(FESTIVAL_PAGES_URL + " (HTTP " + res.status + ")");
+      } catch (e) {
+        festivalState.tried.push(FESTIVAL_PAGES_URL + " (" + (e?.message || "오류") + ")");
+      }
+      return false;
     }
 
-    const heroImg = $("heroImg");
-    heroImg.addEventListener("error", () => heroFallback(heroImg));
-    if (heroImg.complete && heroImg.naturalWidth === 0) heroFallback(heroImg);
-
-    function showToast(msg) {
-      const el = $("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
-    }
-
-    function copyText(text, btn) {
-      const done = () => {
-        const t = UI[lang], prev = btn.textContent;
-        btn.textContent = t.copied;
-        btn.classList.add("ok");
-        showToast(t.toast);
-        setTimeout(() => { btn.textContent = prev; btn.classList.remove("ok"); }, 1400);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else fallbackCopy(text, done);
-    }
-
-    function fallbackCopy(text, cb) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.cssText = "position:fixed;opacity:0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (_) {}
-      ta.remove();
-      cb();
-    }
-
-    async function loadFestivalFromGitHub() {
-      if (festivalCache.status === "loaded" || festivalCache.status === "loading") return;
-      festivalCache.status = "loading";
+    async function loadFestival(force = false) {
+      if (!force && (festivalState.status === "loaded" || festivalState.status === "loading")) return;
+      festivalState = { status: "loading", url: "", kind: "", data: null, tried: [] };
       if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
 
-      try {
-        const res = await fetch(FESTIVAL_DATA_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        if (FESTIVAL_FORMAT === "json") {
-          festivalCache = { status: "loaded", format: "json", data: await res.json() };
-        } else {
-          festivalCache = { status: "loaded", format: FESTIVAL_FORMAT, data: await res.text() };
+      if (await tryPagesIframe()) {
+        if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
+        return;
+      }
+
+      for (const rawUrl of FESTIVAL_CANDIDATES) {
+        const url = rawUrl + (rawUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) {
+            festivalState.tried.push(rawUrl + " (HTTP " + res.status + ")");
+            continue;
+          }
+          const text = await res.text();
+          if (rawUrl.endsWith(".json")) {
+            festivalState = { status: "loaded", url: rawUrl, kind: "json", data: JSON.parse(text), tried: festivalState.tried };
+            break;
+          }
+          if (rawUrl.endsWith(".html")) {
+            festivalState = { status: "loaded", url: rawUrl, kind: "html", data: text, tried: festivalState.tried };
+            break;
+          }
+          festivalState = { status: "loaded", url: rawUrl, kind: "text", data: text, tried: festivalState.tried };
+          break;
+        } catch (err) {
+          festivalState.tried.push(rawUrl + " (" + (err?.message || "오류") + ")");
         }
-      } catch (_) {
-        festivalCache = { status: "error", format: "json", data: DEFAULT_FESTIVALS };
+      }
+
+      if (festivalState.status !== "loaded") {
+        festivalState.status = "error";
+        festivalState.data = DEFAULT_FESTIVALS;
       }
       if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
     }
 
     function renderFestivalBody(t) {
-      if (festivalCache.status === "idle" || festivalCache.status === "loading") {
-        return '<div class="note">' + escapeHtml(t.loading) + '</div>';
+      if (festivalState.status === "idle" || festivalState.status === "loading") {
+        return '<div class="note">' + esc(t.loading) + '</div>';
       }
-      if (festivalCache.format === "html") {
-        return '<iframe class="fest-frame" src="' + escapeHtml(FESTIVAL_DATA_URL) + '" loading="lazy"></iframe>';
+      if (festivalState.status === "loaded") {
+        const sourceNote = '<div class="note">연결됨: ' + esc(festivalState.url) + '</div>';
+        if (festivalState.kind === "iframe" || festivalState.kind === "html") {
+          return sourceNote + '<iframe class="fest-frame" src="' + esc(festivalState.url) + '" loading="lazy"></iframe>';
+        }
+        if (festivalState.kind === "text") {
+          return sourceNote + '<div class="card"><p class="fest-desc">' + esc(festivalState.data) + '</p></div>';
+        }
+        const raw = festivalState.data;
+        const list = Array.isArray(raw) ? raw : (raw?.[lang] || raw?.kr || []);
+        if (Array.isArray(list) && list.length) {
+          return sourceNote + list.map(f =>
+            '<div class="card">' +
+              '<div class="c-title"><span>' + esc(f.name || f.title || "") + '</span>' +
+              (f.season ? '<span class="tag-pill">' + esc(f.season) + '</span>' : "") + '</div>' +
+              (f.area ? '<div class="fest-meta">' + esc(f.area) + (f.period ? " · " + esc(f.period) : "") + '</div>' : "") +
+              '<p class="fest-desc">' + esc(f.desc || f.description || "") + '</p>' +
+              (f.image ? '<img class="fest-img" src="' + esc(f.image) + '" alt="' + esc(f.name || "") + '" loading="lazy" />' : "") +
+            '</div>'
+          ).join("");
+        }
       }
-      if (festivalCache.format === "text") {
-        return '<div class="card"><p class="fest-desc">' + escapeHtml(festivalCache.data) + '</p></div>';
-      }
-
-      const raw = festivalCache.data;
-      const list = Array.isArray(raw) ? raw : (raw?.[lang] || raw?.kr || DEFAULT_FESTIVALS[lang] || DEFAULT_FESTIVALS.kr);
-      const notice = festivalCache.status === "error" ? '<div class="note">' + escapeHtml(t.fallback) + '</div>' : "";
-      const cards = list.map(f =>
-        '<div class="card">' +
-          '<div class="c-title"><span>' + escapeHtml(f.name || f.title || "") + '</span>' +
-          (f.season ? '<span class="tag-pill">' + escapeHtml(f.season) + '</span>' : "") + '</div>' +
-          (f.area ? '<div class="fest-meta">' + escapeHtml(f.area) + (f.period ? " · " + escapeHtml(f.period) : "") + '</div>' : "") +
-          '<p class="fest-desc">' + escapeHtml(f.desc || f.description || "") + '</p>' +
-          (f.image ? '<img class="fest-img" src="' + escapeHtml(f.image) + '" alt="' + escapeHtml(f.name || "") + '" loading="lazy" />' : "") +
-        '</div>'
-      ).join("");
-      return notice + cards;
+      return '<div class="warn">festival 저장소 파일을 불러오지 못했습니다.<br><small style="font-weight:400">' + esc(festivalState.tried.join(" / ")) + '</small><br><button type="button" class="retry-btn" id="retryFestBtn">' + esc(t.retry) + '</button></div>' +
+        DEFAULT_FESTIVALS.kr.map(f => '<div class="card"><div class="c-title"><span>' + esc(f.name) + '</span><span class="tag-pill">' + esc(f.season) + '</span></div><div class="fest-meta">' + esc(f.area) + '</div><p class="fest-desc">' + esc(f.desc) + '</p></div>').join("");
     }
 
-    const listSteps = (arr, org) =>
-      '<ol class="steps">' + arr.map((s, i) => '<li><span class="snum' + (org && i === 0 ? " org" : "") + '">' + (i + 1) + '</span><span>' + s + '</span></li>').join("") + "</ol>";
+    const listSteps = (arr, org) => '<ol class="steps">' + arr.map((s, i) => '<li><span class="snum' + (org && i === 0 ? " org" : "") + '">' + (i + 1) + '</span><span>' + s + '</span></li>').join("") + "</ol>";
     const listDots = arr => '<ul class="bullets">' + arr.map(s => "<li>" + s + "</li>").join("") + "</ul>";
 
     function renderGrid() {
@@ -668,78 +377,41 @@
 
       let h = "";
       if (d.type === "checkin") {
-        h = '<div class="card"><div class="t-grid">' +
-          '<div class="t-box"><div class="t-lbl">' + d.inL[lang] + '</div><div class="t-val">' + d.inT[lang] + '</div><div class="t-note">' + d.inN[lang] + '</div></div>' +
-          '<div class="t-box"><div class="t-lbl">' + d.outL[lang] + '</div><div class="t-val">' + d.outT[lang] + '</div><div class="t-note">' + d.outN[lang] + '</div></div>' +
-          '</div></div>';
+        h = '<div class="card"><div class="t-grid"><div class="t-box"><div class="t-lbl">' + d.inL[lang] + '</div><div class="t-val">' + d.inT[lang] + '</div><div class="t-note">' + d.inN[lang] + '</div></div><div class="t-box"><div class="t-lbl">' + d.outL[lang] + '</div><div class="t-val">' + d.outT[lang] + '</div><div class="t-note">' + d.outN[lang] + '</div></div></div></div>';
       } else if (d.type === "wifi") {
-        h = '<div class="card"><div class="c-title">Wi-Fi ZONE</div>' +
-          '<div class="w-row"><div><div class="w-key">ID (SSID)</div><div class="w-val">' + WIFI_ID + '</div></div><button type="button" class="copy-btn" data-copy="' + WIFI_ID + '">' + t.copy + '</button></div>' +
-          '<div class="w-row"><div><div class="w-key">PW (Password)</div><div class="w-val">' + WIFI_PW + '</div></div><button type="button" class="copy-btn" data-copy="' + WIFI_PW + '">' + t.copy + '</button></div>' +
-          '<div class="qr"><img id="qrImg" src="' + WIFI_QR_URL + '" alt="Wi-Fi QR" /><p>' + t.qr + '</p></div></div>' +
-          '<div class="card"><div class="c-title">' + d.tvH[lang] + '</div>' + listSteps(d.steps[lang], false) + '</div>';
+        h = '<div class="card"><div class="c-title">Wi-Fi ZONE</div><div class="w-row"><div><div class="w-key">ID</div><div class="w-val">' + WIFI_ID + '</div></div><button type="button" class="copy-btn" data-copy="' + WIFI_ID + '">' + t.copy + '</button></div><div class="w-row"><div><div class="w-key">PW</div><div class="w-val">' + WIFI_PW + '</div></div><button type="button" class="copy-btn" data-copy="' + WIFI_PW + '">' + t.copy + '</button></div><div class="qr"><img id="qrImg" src="' + WIFI_QR_URL + '" alt="Wi-Fi QR" /><p>' + t.qr + '</p></div></div><div class="card"><div class="c-title">' + d.tvH[lang] + '</div>' + listSteps(d.steps[lang], false) + '</div>';
       } else if (d.type === "ac") {
-        h = '<div class="card"><div class="c-title">' + d.pTitle[lang] + '</div><div class="p3">' +
-          d.btns[lang].map(b => '<div class="pb' + (b[2] ? " pwr" : "") + '"><b>' + b[0] + '</b>' + b[1] + '</div>').join("") + '</div></div>' +
-          '<div class="card">' + listSteps(d.steps[lang], true) + '</div><div class="note">' + d.note[lang] + '</div>';
+        h = '<div class="card"><div class="c-title">' + d.pTitle[lang] + '</div><div class="p3">' + d.btns[lang].map(b => '<div class="pb' + (b[2] ? " pwr" : "") + '"><b>' + b[0] + '</b>' + b[1] + '</div>').join("") + '</div></div><div class="card">' + listSteps(d.steps[lang], true) + '</div><div class="note">' + d.note[lang] + '</div>';
       } else if (d.type === "induction") {
-        h = '<div class="card"><div class="c-title">NAVIEN magic</div><div class="pstrip">' +
-          d.keys[lang].map(k => "<div>" + k + "</div>").join("") + '</div></div>' +
-          '<div class="card">' + listSteps(d.steps[lang], false) + '</div>';
+        h = '<div class="card"><div class="pstrip">' + d.keys[lang].map(k => "<div>" + k + "</div>").join("") + '</div></div><div class="card">' + listSteps(d.steps[lang], false) + '</div>';
       } else if (d.type === "bullets") {
         h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div>' + listDots(d.list[lang]) + '</div>';
       } else if (d.type === "steps") {
         h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div>' + listSteps(d.list[lang], false) + '</div>';
       } else if (d.type === "microwave") {
-        h = '<div class="warn">' + d.warn[lang] + '</div>' +
-          '<div class="card"><div class="c-title">' + d.qH[lang] + '</div>' + listSteps(d.qList[lang], false) + '</div>' +
-          '<div class="card"><div class="c-title">' + d.bH[lang] + '</div>' + listDots(d.bList[lang]) + '</div>';
+        h = '<div class="warn">' + d.warn[lang] + '</div><div class="card">' + listSteps(d.qList[lang], false) + '</div><div class="card">' + listDots(d.bList[lang]) + '</div>';
       } else if (d.type === "laundry") {
-        h = '<div class="card"><div class="c-title">' + d.wH[lang] + '</div>' + listSteps(d.wList[lang], false) + '</div>' +
-          '<div class="card"><div class="c-title">' + d.dH[lang] + '</div>' + listSteps(d.dList[lang], false) + '</div>';
+        h = '<div class="card"><div class="c-title">' + d.wH[lang] + '</div>' + listSteps(d.wList[lang], false) + '</div><div class="card"><div class="c-title">' + d.dH[lang] + '</div>' + listSteps(d.dList[lang], false) + '</div>';
       } else if (d.type === "checklist") {
         const cnt = checked.filter(Boolean).length, pct = Math.round(cnt / d.list[lang].length * 100);
-        h = '<div class="card"><div class="c-title">' + d.h[lang] + ' (' + cnt + '/' + d.list[lang].length + ' ' + t.done + ')</div>' +
-          '<div class="pbar"><div class="pfill" style="width:' + pct + '%"></div></div>' +
-          '<div style="display:flex;flex-direction:column;gap:9px">' +
-          d.list[lang].map((txt, i) => '<div class="chk' + (checked[i] ? " done" : "") + '" data-check="' + i + '"><span class="cbox">' + (checked[i] ? "✓" : "") + '</span><span class="ctxt">' + txt + '</span></div>').join("") +
-          '</div></div>';
+        h = '<div class="card"><div class="c-title">' + d.h[lang] + ' (' + cnt + '/' + d.list[lang].length + ' ' + t.done + ')</div><div class="pbar"><div class="pfill" style="width:' + pct + '%"></div></div>' + d.list[lang].map((txt, i) => '<div class="chk' + (checked[i] ? " done" : "") + '" data-check="' + i + '"><span class="cbox">' + (checked[i] ? "✓" : "") + '</span><span class="ctxt">' + txt + '</span></div>').join("") + '</div>';
       } else if (d.type === "luggage") {
         h = '<div class="card">' + listDots(d.list[lang]) + '</div>';
       } else if (d.type === "rules") {
         h = d.list[lang].map(r => '<div class="rule"><span class="r-ico">' + r[0] + '</span><span>' + r[1] + '</span></div>').join("");
       } else if (d.type === "contact") {
-        h = '<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:700;color:var(--dk);margin-bottom:8px">' + d.h[lang] + '</div>' +
-          '<p style="font-size:14px;color:var(--mu);word-break:keep-all">' + d.msg[lang] + '</p></div>';
+        h = '<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:700;color:var(--dk);margin-bottom:8px">' + d.h[lang] + '</div><p style="font-size:14px;color:var(--mu)">' + d.msg[lang] + '</p></div>';
       } else if (d.type === "directions") {
-        h = '<div class="card"><div class="c-title">' + d.addrH[lang] + '</div>' +
-          '<div class="w-row"><div><div class="w-key">' + d.jibunL[lang] + '</div><div class="w-val kr-txt">' + ADDR_JIBUN + '</div></div><button type="button" class="copy-btn" data-copy="' + ADDR_JIBUN + '">' + t.copy + '</button></div>' +
-          '<div class="w-row"><div><div class="w-key">' + d.roadL[lang] + '</div><div class="w-val kr-txt">' + ADDR_ROAD + '</div></div><button type="button" class="copy-btn" data-copy="' + ADDR_ROAD + '">' + t.copy + '</button></div>' +
-          '<div class="map-grid">' +
-            '<a href="' + NAVER_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="map-btn naver"><span class="map-badge">N</span><span>' + d.naverBtn[lang] + '</span></a>' +
-            '<a href="' + GOOGLE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="map-btn google"><span class="map-badge">G</span><span>' + d.googleBtn[lang] + '</span></a>' +
-          '</div></div>' +
-          '<div class="card walk-hl"><div class="c-title"><span>' + d.walkH[lang] + '</span><span class="tag-pill">' + d.walkTag[lang] + '</span></div>' + listSteps(d.walkSteps[lang], true) + '</div>' +
-          '<div class="sec-div">' + d.fromAirDiv[lang] + '</div>' +
-          '<div class="card"><div class="c-title"><span>' + d.lrtH[lang] + '</span><span class="tag-pill">' + d.lrtTag[lang] + '</span></div>' + listSteps(d.lrtSteps[lang], true) + '</div>' +
-          '<div class="card"><div class="c-title"><span>' + d.limoH[lang] + '</span><span class="tag-pill">' + d.limoTag[lang] + '</span></div>' + listDots(d.limoList[lang]) + '</div>' +
-          '<div class="card"><div class="c-title"><span>' + d.airTaxiH[lang] + '</span><span class="tag-pill">' + d.airTaxiTag[lang] + '</span></div>' + listDots(d.airTaxiList[lang]) + '</div>' +
-          '<div class="sec-div">' + d.fromTrainDiv[lang] + '</div>' +
-          '<div class="card"><div class="c-title"><span>' + d.subH[lang] + '</span><span class="tag-pill">' + d.subTag[lang] + '</span></div>' + listSteps(d.subSteps[lang], true) + '</div>' +
-          '<div class="card"><div class="c-title"><span>' + d.taxiH[lang] + '</span><span class="tag-pill">' + d.taxiTag[lang] + '</span></div>' + listDots(d.taxiList[lang]) + '</div>' +
-          '<div class="note">' + d.note[lang] + '</div>';
+        h = '<div class="card"><div class="c-title">' + d.addrH[lang] + '</div><div class="w-row"><div><div class="w-key">' + d.jibunL[lang] + '</div><div class="w-val kr-txt">' + ADDR_JIBUN + '</div></div><button type="button" class="copy-btn" data-copy="' + ADDR_JIBUN + '">' + t.copy + '</button></div><div class="w-row"><div><div class="w-key">' + d.roadL[lang] + '</div><div class="w-val kr-txt">' + ADDR_ROAD + '</div></div><button type="button" class="copy-btn" data-copy="' + ADDR_ROAD + '">' + t.copy + '</button></div><div class="map-grid"><a href="' + NAVER_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="map-btn naver"><span class="map-badge">N</span><span>' + d.naverBtn[lang] + '</span></a><a href="' + GOOGLE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="map-btn google"><span class="map-badge">G</span><span>' + d.googleBtn[lang] + '</span></a></div></div><div class="card walk-hl"><div class="c-title"><span>' + d.walkH[lang] + '</span><span class="tag-pill">' + d.walkTag[lang] + '</span></div>' + listSteps(d.walkSteps[lang], true) + '</div>';
       } else if (d.type === "food") {
-        h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div>' +
-          '<p style="font-size:14px;color:var(--tx);line-height:1.55;margin-bottom:12px;word-break:keep-all">' + d.desc[lang] + '</p>' +
-          listDots(d.highlights[lang]) +
-          '<a href="' + RESTAURANT_APP_URL + '" target="_blank" rel="noopener noreferrer" class="action-btn">' + d.btn[lang] + '</a></div>';
+        h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div><p style="font-size:14px;margin-bottom:12px">' + d.desc[lang] + '</p>' + listDots(d.highlights[lang]) + '<a href="' + RESTAURANT_APP_URL + '" target="_blank" rel="noopener noreferrer" class="action-btn">' + d.btn[lang] + '</a></div>';
       } else if (d.type === "festival") {
         h = renderFestivalBody(t);
-        loadFestivalFromGitHub();
+        loadFestival(false);
       }
       $("sheetBody").innerHTML = h;
-      const qr = $("qrImg");
-      if (qr) qr.addEventListener("error", () => { qr.parentElement.hidden = true; });
+      const retryBtn = $("retryFestBtn");
+      if (retryBtn) retryBtn.addEventListener("click", () => loadFestival(true));
     }
 
     function setLang(l) {
@@ -796,7 +468,12 @@
       const ob = e.target.closest("[data-open]");
       if (ob) return openItem(Number(ob.dataset.open));
       const cb = e.target.closest("[data-copy]");
-      if (cb) return copyText(cb.dataset.copy, cb);
+      if (cb) {
+        const txt = cb.dataset.copy;
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+        const el = $("toast"); el.textContent = UI[lang].toast; el.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+      }
       const chk = e.target.closest("[data-check]");
       if (chk) {
         const i = Number(chk.dataset.check);
