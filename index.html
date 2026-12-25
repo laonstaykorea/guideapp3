@@ -84,7 +84,10 @@
     .map-btn.naver{background:#03C75A}
     .map-btn.google{background:#4285F4}
     .map-badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.24);font-size:11px;font-weight:800;flex-shrink:0}
-    .action-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 16px;border-radius:13px;background:var(--ac);color:#FFF;text-decoration:none;font-size:14.5px;font-weight:700;margin-top:12px}
+    .action-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 16px;border-radius:13px;background:var(--ac);color:#FFF;text-decoration:none;font-size:14.5px;font-weight:700;margin-top:12px;border:none;cursor:pointer;font-family:inherit}
+    .toggle-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 16px;border-radius:13px;background:var(--soft);color:var(--dk);border:1px solid var(--bd);font-size:13.5px;font-weight:700;margin-top:8px;cursor:pointer;font-family:inherit}
+    .embed-wrap{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+    .embed-note{font-size:12px;color:var(--mu)}
     .qr{margin-top:10px;padding:13px;border-radius:13px;background:#FFF;border:1px dashed #D3C3AF;text-align:center}
     .qr img{width:168px;height:168px;display:block;margin:0 auto 8px;border-radius:8px}
     .qr p{font-size:12px;color:var(--mu)}
@@ -203,7 +206,6 @@
       checkout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4m-6 7 1.5 1.5 3-3M9 16h6"/></svg>',
       luggage:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 20v1.5M15 20v1.5M10 11v5M14 11v5"/></svg>',
       rules:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6.5v5.2C4 16.4 7.4 20.5 12 22c4.6-1.5 8-5.6 8-10.3V6.5L12 3ZM12 8v5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor"/></svg>',
-      contact:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>',
       directions:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>',
       food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
       shopping:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>',
@@ -211,11 +213,11 @@
     };
 
     const UI = {
-      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료",loading:"불러오는 중...",retry:"다시 시도",openTab:"새 창에서 축제 페이지 열기 ↗"},
-      en:{title:"LAONSTAY Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done",loading:"Loading...",retry:"Retry",openTab:"Open Festival Page ↗"},
-      cn:{title:"LAONSTAY 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成",loading:"正在加载...",retry:"重试",openTab:"在新窗口打开庆典页面 ↗"},
-      tw:{title:"LAONSTAY 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成",loading:"正在載入...",retry:"重試",openTab:"在新視窗開啟慶典頁面 ↗"},
-      jp:{title:"LAONSTAY 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了",loading:"読み込み中...",retry:"再試行",openTab:"別タブで祭ページを開く ↗"}
+      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료",loading:"불러오는 중...",retry:"다시 시도",openTab:"새 창에서 축제 페이지 열기 ↗",showShopPreview:"시트 안에서 쇼핑 앱 미리보기",hideShopPreview:"미리보기 닫기",shopEmbedNote:"임베드가 차단되거나 느리면 위 버튼으로 새 창에서 열어주세요."},
+      en:{title:"LAONSTAY Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done",loading:"Loading...",retry:"Retry",openTab:"Open Festival Page ↗",showShopPreview:"Preview Shopping App in Sheet",hideShopPreview:"Hide Preview",shopEmbedNote:"If embedding is blocked or slow, use the button above to open in a new tab."},
+      cn:{title:"LAONSTAY 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成",loading:"正在加载...",retry:"重试",openTab:"在新窗口打开庆典页面 ↗",showShopPreview:"在面板内预览购物指南",hideShopPreview:"收起预览",shopEmbedNote:"若内嵌加载受限或较慢，请点击上方按钮在新窗口打开。"},
+      tw:{title:"LAONSTAY 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成",loading:"正在載入...",retry:"重試",openTab:"在新視窗開啟慶典頁面 ↗",showShopPreview:"在面板內預覽購物指南",hideShopPreview:"收合預覽",shopEmbedNote:"若內嵌載入受限或較慢，請點擊上方按鈕在新視窗開啟。"},
+      jp:{title:"LAONSTAY 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了",loading:"読み込み中...",retry:"再試行",openTab:"別タブで祭ページを開く ↗",showShopPreview:"シート内でショッピングアプリをプレビュー",hideShopPreview:"プレビューを閉じる",shopEmbedNote:"埋め込みが表示されない場合は上のボタンから別タブで開いてください。"}
     };
 
     const ITEMS = [
@@ -223,7 +225,7 @@
       { num:"02",icon:"wifi",label:{kr:"Wi-Fi·TV",en:"Wi-Fi & TV",cn:"Wi-Fi·电视",tw:"Wi-Fi·電視",jp:"Wi-Fi・TV"},title:{kr:"Wi-Fi 및 TV 미러링",en:"Wi-Fi & TV Mirroring",cn:"Wi-Fi 与电视镜像",tw:"Wi-Fi 與電視鏡像",jp:"Wi-Fi とテレビミラーリング"},d:{type:"wifi",tvH:{kr:"TV 미러링 사용법",en:"How to Use TV Mirroring",cn:"电视镜像使用方法",tw:"電視鏡像使用方法",jp:"テレビミラーリングの使い方"},steps:{kr:["와이파이에 연결합니다.","휴대폰에 Google Home 앱을 설치합니다.","Google Home 앱에서 TV를 선택합니다.","화면 전송 버튼을 누릅니다.","연결을 승인하면 휴대폰 화면이 TV에 나타납니다."],en:["Connect Wi-Fi.","Install Google Home.","Select TV.","Tap Cast.","Approve."],cn:["连接Wi-Fi。","安装Google Home。","选择电视。","点击投屏。","确认连接。"],tw:["連線Wi-Fi。","安裝Google Home。","選擇電視。","點擊投屏。","確認連線。"],jp:["Wi-Fi接続。","Google Home導入。","テレビ選択。","キャスト。","承認。"]}}},
       { num:"03",icon:"directions",label:{kr:"오시는 길",en:"Directions",cn:"交通指南",tw:"交通指南",jp:"アクセス"},title:{kr:"오시는 길",en:"Directions",cn:"交通路线",tw:"交通路線",jp:"アクセス"},d:{type:"directions",addrH:{kr:"숙소 주소 & 지도",en:"Address & Maps",cn:"地址与地图",tw:"地址與地圖",jp:"住所＆地図"},jibunL:{kr:"지번 주소",en:"Lot Address",cn:"地番地址",tw:"地番地址",jp:"地番住所"},roadL:{kr:"도로명 참고",en:"Road Address",cn:"道路名",tw:"道路名",jp:"道路名"},naverBtn:{kr:"네이버지도 ↗",en:"Naver Map ↗",cn:"Naver ↗",tw:"Naver ↗",jp:"NAVER ↗"},googleBtn:{kr:"구글지도 ↗",en:"Google Maps ↗",cn:"Google ↗",tw:"Google ↗",jp:"Google ↗"},walkH:{kr:"서면역 4번 출구 도보",en:"From Exit 4",cn:"4号口步行",tw:"4號口步行",jp:"4番出口徒歩"},walkTag:{kr:"약 3~5분",en:"3–5 min",cn:"3~5分",tw:"3~5分",jp:"3〜5分"},walkSteps:{kr:["서면역 4번 출구로 나옵니다.","중앙대로 722-2 방면으로 이동합니다.","부전동 156-51 입구를 확인합니다."],en:["Exit 4.","Head to 722-2.","Find entrance."],cn:["出4号口。","向722-2走。","确认入口。"],tw:["出4號口。","往722-2走。","確認入口。"],jp:["4番出口へ。","722-2方面へ。","入口確認。"]}}},
       { num:"04",icon:"food",feat:1,label:{kr:"맛집 가이드",en:"Food Guide",cn:"美食指南",tw:"美食指南",jp:"グルメガイド"},title:{kr:"서면·전포 맛집 지도",en:"Seomyeon Food Map",cn:"西面美食地图",tw:"西面美食地圖",jp:"西面グルメマップ"},d:{type:"food",h:{kr:"라온스테이 추천 맛집 18곳",en:"18 Curated Spots",cn:"18家严选餐厅",tw:"18家嚴選餐廳",jp:"厳選18店舗"},desc:{kr:"돼지국밥, 전포카페거리 등 도보 맛집 안내",en:"Walking guide near LAONSTAY",cn:"步行可达美食",tw:"步行可達美食",jp:"徒歩グルメ案内"},highlights:{kr:["로컬 노포","카페거리","지도 연동"],en:["Local spots","Cafes","Maps"],cn:["老字号","咖啡街","地图"],tw:["老字號","咖啡街","地圖"],jp:["老舗","カフェ","地図"]},btn:{kr:"서면·전포 맛집 앱 열기 ↗",en:"Open Food App ↗",cn:"打开美食应用 ↗",tw:"開啟美食應用 ↗",jp:"グルメアプリを開く ↗"}}},
-      { num:"05",icon:"shopping",feat:1,label:{kr:"쇼핑 가이드",en:"Shopping",cn:"购物指南",tw:"購物指南",jp:"ショッピング"},title:{kr:"서면·전포 쇼핑 & 특색 상점",en:"Seomyeon & Jeonpo Shopping",cn:"西面·田浦 购物与买手店",tw:"西面·田浦 購物與選物店",jp:"西面・田浦 ショッピング"},d:{type:"shopping",h:{kr:"숙소 기준 쇼핑 & 편집숍 15곳",en:"15 Shopping & Select Shops",cn:"住宿周边15家购物与买手店",tw:"住宿周邊15家購物與選物店",jp:"宿周辺ショッピング＆セレクト15店"},desc:{kr:"롯데백화점, 트레이더스, 전통시장, 전포 소품·편집숍 도보 안내",en:"Department stores, warehouse club, markets & Jeonpo select shops",cn:"百货商场、仓储超市、传统市场与田浦文创买手店步行指南",tw:"百貨商場、倉儲超市、傳統市場與田浦文創選物店步行指南",jp:"百貨店・倉庫型スーパー・伝統市場・田浦セレクトショップ案内"},highlights:{kr:["백화점·창고형·전통시장","전포 감성 편집숍·문구","요일별 휴무일 필터 & 길찾기"],en:["Dept. stores, warehouse & markets","Jeonpo select & stationery shops","Closed-day filter & Naver directions"],cn:["百货·仓储·传统市场","田浦文创与买手店","休息日筛选与地图导航"],tw:["百貨·倉儲·傳統市場","田浦文創與選物店","公休日篩選與地圖導航"],jp:["百貨店・倉庫型・伝統市場","田浦セレクト・雑貨店","定休日フィルター＆経路案内"]},btn:{kr:"서면·전포 쇼핑 앱 열기 ↗",en:"Open Shopping App ↗",cn:"打开购物指南 ↗",tw:"開啟購物指南 ↗",jp:"ショッピングアプリを開く ↗"}}},
+      { num:"05",icon:"shopping",feat:1,label:{kr:"쇼핑 가이드",en:"Shopping",cn:"购物指南",tw:"購物指南",jp:"ショッピング"},title:{kr:"서면·전포 쇼핑 & 특색 상점",en:"Seomyeon & Jeonpo Shopping",cn:"西面·田浦 购物与买手店",tw:"西面·田浦 購物與選物店",jp:"西面・田浦 ショッピング"},d:{type:"shopping",h:{kr:"숙소 기준 쇼핑 & 편집숍 15곳",en:"15 Shopping & Select Shops",cn:"住宿周边15家购物与买手店",tw:"住宿周邊15家購物與選物店",jp:"宿周辺ショッピング＆セレクト15店"},desc:{kr:"롯데백화점, 트레이더스, 전통시장, 전포 소품·편집숍 도보 안내",en:"Department stores, warehouse club, markets & Jeonpo select shops",cn:"百货商场、仓储超市、传统市场与田浦文创买手店步行指南",tw:"百貨商場、倉儲超市、傳統市場與田浦文創選物店步行指南",jp:"百貨店・倉庫型スーパー・伝統市場・田浦セレクトショップ案内"},highlights:{kr:["백화점·창고형·전통시장","전포 감성 편집숍·문구","요일별 휴무일 필터 & 길찾기"],en:["Dept. stores, warehouse & markets","Jeonpo select & stationery shops","Closed-day filter & Naver directions"],cn:["百货·仓储·传统市场","田浦文创与买手店","休息日筛选与地图导航"],tw:["百貨·倉儲·傳統市場","田浦文創與選物店","公休日篩選與地圖導航"],jp:["百貨店・倉庫型・伝統市場","田浦セレクト・雑貨店","定休日フィルター＆経路案内"]},btn:{kr:"새 창에서 쇼핑 앱 열기 ↗",en:"Open Shopping App ↗",cn:"在新窗口打开购物指南 ↗",tw:"在新視窗開啟購物指南 ↗",jp:"別タブでショッピングアプリを開く ↗"}}},
       { num:"06",icon:"festival",feat:1,label:{kr:"부산 축제",en:"Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},title:{kr:"부산 축제",en:"Busan Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},d:{type:"festival"}},
       { num:"07",icon:"ac",label:{kr:"냉난방기",en:"A/C",cn:"空调",tw:"冷暖氣",jp:"冷暖房"},title:{kr:"냉난방기 이용법",en:"A/C Guide",cn:"空调",tw:"冷暖氣",jp:"冷暖房"},d:{type:"ac",pTitle:{kr:"주요 버튼",en:"Buttons",cn:"按键",tw:"按鍵",jp:"ボタン"},btns:{kr:[["①","전원",1],["②","모드",0],["③","온도",0]],en:[["①","Power",1],["②","Mode",0],["③","Temp",0]],cn:[["①","电源",1],["②","模式",0],["③","温度",0]],tw:[["①","電源",1],["②","模式",0],["③","溫度",0]],jp:[["①","電源",1],["②","モード",0],["③","温度",0]]},steps:{kr:["전원","모드","온도"],en:["Power","Mode","Temp"],cn:["电源","模式","温度"],tw:["電源","模式","溫度"],jp:["電源","モード","温度"]},note:{kr:"3개 버튼만 사용",en:"Use 3 buttons",cn:"用3键",tw:"用3鍵",jp:"3ボタンのみ"}}},
       { num:"08",icon:"induction",label:{kr:"인덕션",en:"Induction",cn:"电磁炉",tw:"電磁爐",jp:"IH"},title:{kr:"인덕션 이용법",en:"Induction",cn:"电磁炉",tw:"電磁爐",jp:"IH"},d:{type:"induction",keys:{kr:["전원","좌","타이머","우","정지","잠금"],en:["Power","L","Timer","R","Pause","Lock"],cn:["电源","左","定时","右","暂停","锁定"],tw:["電源","左","定時","右","暫停","鎖定"],jp:["電源","左","タイマー","右","停止","ロック"]},steps:{kr:["길게 눌러 잠금 해제 후 사용"],en:["Hold to unlock & use"],cn:["长按解锁后使用"],tw:["長按解鎖後使用"],jp:["長押し解除して使用"]}}},
@@ -233,12 +235,12 @@
       { num:"12",icon:"laundry",label:{kr:"세탁·건조",en:"Laundry",cn:"洗衣",tw:"洗衣",jp:"洗濯"},title:{kr:"세탁기·건조기",en:"Laundry",cn:"洗衣",tw:"洗衣",jp:"洗濯"},d:{type:"laundry",wH:{kr:"세탁기",en:"Washer",cn:"洗衣机",tw:"洗衣機",jp:"洗濯機"},wList:{kr:["전원 → 코스 → 시작"],en:["Power → Course → Start"],cn:["电源→程序→开始"],tw:["電源→行程→開始"],jp:["電源→コース→開始"]},dH:{kr:"건조기",en:"Dryer",cn:"烘干机",tw:"烘衣機",jp:"乾燥機"},dList:{kr:["전원 → 코스 → 시작"],en:["Power → Course → Start"],cn:["电源→程序→开始"],tw:["電源→行程→開始"],jp:["電源→コース→開始"]}}},
       { num:"13",icon:"checkout",label:{kr:"퇴실 준비",en:"Check-out",cn:"退房",tw:"退房",jp:"退室"},title:{kr:"퇴실 체크리스트",en:"Checklist",cn:"清单",tw:"清單",jp:"チェック"},d:{type:"checklist",h:{kr:"퇴실 전 확인",en:"Before Leave",cn:"确认",tw:"確認",jp:"確認"},list:{kr:["설거지","분리수거","전원 차단","문단속"],en:["Dishes","Trash","Power","Lock"],cn:["洗碗","垃圾","断电","锁门"],tw:["洗碗","垃圾","斷電","鎖門"],jp:["食器","ゴミ","消灯","施錠"]}}},
       { num:"14",icon:"luggage",label:{kr:"짐보관실",en:"Luggage",cn:"行李",tw:"行李",jp:"荷物"},title:{kr:"짐보관실",en:"Luggage",cn:"行李",tw:"行李",jp:"荷物"},d:{type:"luggage",list:{kr:["1층·3층 계단 자물쇠 보관"],en:["1F/3F stairs with lock"],cn:["1/3楼楼梯锁存"],tw:["1/3樓樓梯鎖存"],jp:["1・3階階段に保管"]}}},
-      { num:"15",icon:"rules",label:{kr:"이용 규정",en:"Rules",cn:"规定",tw:"規定",jp:"規約"},title:{kr:"이용 규정",en:"Rules",cn:"规定",tw:"規定",jp:"規約"},d:{type:"rules",list:{kr:[["🚭","전 객실 금연"],["🐾","반려동물 불가"]],en:[["🚭","No smoking"],["🐾","No pets"]],cn:[["🚭","禁烟"],["🐾","禁宠"]],tw:[["🚭","禁菸"],["🐾","禁寵"]],jp:[["🚭","禁煙"],["🐾","ペット不可"]]}}},
-      { num:"16",icon:"contact",emg:1,label:{kr:"비상 연락",en:"Contact",cn:"联系",tw:"聯絡",jp:"連絡"},title:{kr:"비상 연락처",en:"Contact",cn:"联系",tw:"聯絡",jp:"連絡"},d:{type:"contact",h:{kr:"Thank you!",en:"Thank you!",cn:"谢谢！",tw:"謝謝！",jp:"ありがとう！"},msg:{kr:"긴급 시 하단 번호로 연락해 주세요.",en:"Call below if urgent.",cn:"紧急请拨打下方电话。",tw:"緊急請撥打下方電話。",jp:"緊急時は下へご連絡ください。"}}}
+      { num:"15",icon:"rules",label:{kr:"이용 규정",en:"Rules",cn:"规定",tw:"規定",jp:"規約"},title:{kr:"이용 규정",en:"Rules",cn:"规定",tw:"規定",jp:"規約"},d:{type:"rules",list:{kr:[["🚭","전 객실 금연"],["🐾","반려동물 불가"]],en:[["🚭","No smoking"],["🐾","No pets"]],cn:[["🚭","禁烟"],["🐾","禁宠"]],tw:[["🚭","禁菸"],["🐾","禁寵"]],jp:[["🚭","禁煙"],["🐾","ペット不可"]]}}}
     ];
 
     let lang = "kr", idx = -1, isOpen = false, toastTimer = null;
     let checked = [false, false, false, false];
+    let shoppingPreviewOpen = false;
     let festivalState = { status: "idle", kind: "", data: null };
     try {
       const saved = JSON.parse(localStorage.getItem("laon_chk_v2"));
@@ -248,6 +250,16 @@
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function mapLangParam() {
+      const langMap = { kr: "ko", en: "en", cn: "zh-CN", tw: "zh-TW", jp: "ja" };
+      return langMap[lang] || "ko";
+    }
+
+    function getShoppingEmbedUrl() {
+      const sep = SHOPPING_APP_URL.includes("?") ? "&" : "?";
+      return `${SHOPPING_APP_URL}${sep}lang=${mapLangParam()}&embed=1`;
     }
 
     function getFestivalEmbedUrl() {
@@ -354,14 +366,19 @@
         h = '<div class="card">' + listDots(d.list[lang]) + '</div>';
       } else if (d.type === "rules") {
         h = d.list[lang].map(r => '<div class="rule"><span class="r-ico">' + r[0] + '</span><span>' + r[1] + '</span></div>').join("");
-      } else if (d.type === "contact") {
-        h = '<div class="card" style="text-align:center"><div style="font-size:17px;font-weight:700;color:var(--dk);margin-bottom:8px">' + d.h[lang] + '</div><p style="font-size:14px;color:var(--mu)">' + d.msg[lang] + '</p></div>';
       } else if (d.type === "directions") {
         h = '<div class="card"><div class="c-title">' + d.addrH[lang] + '</div><div class="w-row"><div><div class="w-key">' + d.jibunL[lang] + '</div><div class="w-val kr-txt">' + ADDR_JIBUN + '</div></div><button type="button" class="copy-btn" data-copy="' + ADDR_JIBUN + '">' + t.copy + '</button></div><div class="w-row"><div><div class="w-key">' + d.roadL[lang] + '</div><div class="w-val kr-txt">' + ADDR_ROAD + '</div></div><button type="button" class="copy-btn" data-copy="' + ADDR_ROAD + '">' + t.copy + '</button></div><div class="map-grid"><a href="' + NAVER_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="map-btn naver"><span class="map-badge">N</span><span>' + d.naverBtn[lang] + '</span></a><a href="' + GOOGLE_MAP_URL + '" target="_blank" rel="noopener noreferrer" class="map-btn google"><span class="map-badge">G</span><span>' + d.googleBtn[lang] + '</span></a></div></div><div class="card walk-hl"><div class="c-title"><span>' + d.walkH[lang] + '</span><span class="tag-pill">' + d.walkTag[lang] + '</span></div>' + listSteps(d.walkSteps[lang], true) + '</div>';
       } else if (d.type === "food") {
         h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div><p style="font-size:14px;margin-bottom:12px">' + d.desc[lang] + '</p>' + listDots(d.highlights[lang]) + '<a href="' + RESTAURANT_APP_URL + '" target="_blank" rel="noopener noreferrer" class="action-btn">' + d.btn[lang] + '</a></div>';
       } else if (d.type === "shopping") {
-        h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div><p style="font-size:14px;margin-bottom:12px">' + d.desc[lang] + '</p>' + listDots(d.highlights[lang]) + '<a href="' + SHOPPING_APP_URL + '" target="_blank" rel="noopener noreferrer" class="action-btn">' + d.btn[lang] + '</a></div>';
+        const toggleLabel = shoppingPreviewOpen ? t.hideShopPreview : t.showShopPreview;
+        h = '<div class="card"><div class="c-title">' + d.h[lang] + '</div><p style="font-size:14px;margin-bottom:12px">' + d.desc[lang] + '</p>' + listDots(d.highlights[lang]) +
+          '<a href="' + esc(SHOPPING_APP_URL) + '" target="_blank" rel="noopener noreferrer" class="action-btn">' + d.btn[lang] + '</a>' +
+          '<button type="button" class="toggle-btn" data-toggle-shop-preview="1">' + toggleLabel + '</button>' +
+          (shoppingPreviewOpen
+            ? '<div class="embed-wrap"><iframe id="shopFrame" class="fest-frame" src="' + esc(getShoppingEmbedUrl()) + '" loading="lazy"></iframe><p class="embed-note">' + esc(t.shopEmbedNote) + '</p></div>'
+            : '') +
+          '</div>';
       } else if (d.type === "festival") {
         h = renderFestivalBody(t);
         loadFestival(false);
@@ -389,6 +406,10 @@
         if (ITEMS[idx]?.d?.type === "festival" && festivalState.kind === "iframe") {
           const frame = $("festFrame");
           if (frame) frame.src = getFestivalEmbedUrl();
+        }
+        if (ITEMS[idx]?.d?.type === "shopping" && shoppingPreviewOpen) {
+          const shopFrame = $("shopFrame");
+          if (shopFrame) shopFrame.src = getShoppingEmbedUrl();
         }
         renderSheet();
       }
@@ -430,6 +451,12 @@
       if (lb) return setLang(lb.dataset.lang);
       const ob = e.target.closest("[data-open]");
       if (ob) return openItem(Number(ob.dataset.open));
+      const sp = e.target.closest("[data-toggle-shop-preview]");
+      if (sp) {
+        shoppingPreviewOpen = !shoppingPreviewOpen;
+        renderSheet();
+        return;
+      }
       const cb = e.target.closest("[data-copy]");
       if (cb) {
         const txt = cb.dataset.copy;
