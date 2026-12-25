@@ -114,7 +114,9 @@
     .rule{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--er-bg);border:1px solid var(--er-bd);color:var(--er);font-weight:600;font-size:14px;word-break:keep-all}
     .r-ico{width:34px;height:34px;border-radius:50%;background:#FFF;border:1px solid var(--er-bd);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
     .fest-meta{font-size:12px;color:var(--mu);margin-bottom:6px;font-weight:600}
-    .fest-desc{font-size:13.5px;color:var(--tx);line-height:1.5;word-break:keep-all}
+    .fest-desc{font-size:13.5px;color:var(--tx);line-height:1.5;word-break:keep-all;white-space:pre-line}
+    .fest-img{width:100%;max-height:190px;object-fit:cover;border-radius:11px;margin-top:10px;display:block}
+    .fest-frame{width:100%;min-height:420px;border:1px solid var(--bd);border-radius:14px;background:#FFF}
     .s-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--bd);background:var(--card);flex-shrink:0}
     .nbtn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:600 13px/1 inherit;padding:12px 8px;border-radius:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .nbtn.pri{background:var(--dk);border-color:var(--dk);color:#FFF}
@@ -194,7 +196,23 @@
     const NAVER_MAP_URL = "https://map.naver.com/p/search/" + encodeURIComponent(ADDR_JIBUN);
     const GOOGLE_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("라온스테이 " + ADDR_JIBUN) + "&query_place_id=" + GOOGLE_PLACE_ID;
     const RESTAURANT_APP_URL = "https://laonstaykorea.github.io/restaurant/";
-    const BUSAN_FESTIVAL_URL = "https://www.visitbusan.net/kr/index.do?menuId=DOM_000000201003000000";
+
+    // [필수] 본인 GitHub에 올린 축제 데이터 파일 경로/URL
+    // 예: "./festivals.json", "./festivals.md", "./festival.html"
+    const FESTIVAL_DATA_URL = "./festivals.json";
+    // "json" | "text" | "html"
+    const FESTIVAL_FORMAT = "json";
+
+    const DEFAULT_FESTIVALS = {
+      kr: [
+        { season: "봄", name: "부산진꽃축제 · 낙동강유채꽃축제", area: "부산시민공원 · 대저생태공원", desc: "저장소에 festivals.json을 올리면 내장 예시 대신 해당 내용이 표시됩니다." },
+        { season: "가을", name: "부산불꽃축제", area: "광안리 해수욕장 일대", desc: "가을 시즌 대표 불꽃 행사 안내입니다." }
+      ],
+      en: [{ season: "Spring", name: "Busan Spring Festivals", area: "Busan Citizens Park", desc: "Upload festivals.json to your repo to show your own content." }],
+      cn: [{ season: "春季", name: "釜山春季庆典", area: "釜山市民公园", desc: "上传 festivals.json 后将显示您的自定义内容。" }],
+      tw: [{ season: "春季", name: "釜山春季慶典", area: "釜山市民公園", desc: "上傳 festivals.json 後將顯示您的自訂內容。" }],
+      jp: [{ season: "春", name: "釜山春祭り", area: "釜山市民公園", desc: "festivals.json を追加すると独自内容が表示されます。" }]
+    };
 
     const ICONS = {
       checkin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17 12v3M20 12v2"/></svg>',
@@ -215,11 +233,11 @@
     };
 
     const UI = {
-      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",copied:"복사됨",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료"},
-      en:{title:"LAONSTAY Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",copied:"Copied",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done"},
-      cn:{title:"LAONSTAY 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",copied:"已复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成"},
-      tw:{title:"LAONSTAY 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",copied:"已複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成"},
-      jp:{title:"LAONSTAY 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",copied:"完了",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了"}
+      kr:{title:"라온스테이 서면",sub:"편안한 휴식을 위한 숙박 이용 안내",badge:"숙박 이용 가이드북",hint:"원하시는 아이콘을 눌러 세부 안내를 확인하세요.",emg:"비상 연락처",call:"전화하기",thanks:"편안하고 행복한 여행 되시길 바랍니다.",copy:"복사",copied:"복사됨",toast:"클립보드에 복사되었습니다.",qr:"카메라로 QR 코드를 스캔하면 와이파이가 자동 연결됩니다.",done:"완료",loading:"GitHub에서 축제 내용을 불러오는 중...",fallback:"GitHub 파일을 불러오지 못해 기본 안내를 표시합니다."},
+      en:{title:"LAONSTAY Seomyeon",sub:"Guide for Your Comfortable Stay",badge:"GUEST GUIDEBOOK",hint:"Tap any icon below to view detailed instructions.",emg:"Emergency Contact",call:"Call Now",thanks:"We wish you a wonderful and relaxing stay.",copy:"Copy",copied:"Copied",toast:"Copied to clipboard.",qr:"Scan the QR code with your camera to connect automatically.",done:"done",loading:"Loading festivals from GitHub...",fallback:"Showing fallback data."},
+      cn:{title:"LAONSTAY 西面",sub:"舒适住宿使用指南",badge:"住宿使用指南",hint:"点击下方图标查看详细使用说明。",emg:"紧急联系方式",call:"拨打电话",thanks:"祝您度过一段愉快舒适的时光。",copy:"复制",copied:"已复制",toast:"已复制到剪贴板。",qr:"使用手机相机扫描二维码即可自动连接 Wi-Fi。",done:"已完成",loading:"正在从 GitHub 加载庆典内容...",fallback:"无法读取 GitHub 文件，显示默认内容。"},
+      tw:{title:"LAONSTAY 西面",sub:"舒適住宿使用指南",badge:"住宿使用指南",hint:"點擊下方圖示查看詳細使用說明。",emg:"緊急聯絡方式",call:"撥打電話",thanks:"祝您度過一段愉快舒適的時光。",copy:"複製",copied:"已複製",toast:"已複製到剪貼簿。",qr:"使用手機相機掃描 QR Code 即可自動連線 Wi-Fi。",done:"已完成",loading:"正在從 GitHub 載入慶典內容...",fallback:"無法讀取 GitHub 檔案，顯示預設內容。"},
+      jp:{title:"LAONSTAY 西面",sub:"快適なご滞在のためのご案内",badge:"宿泊ガイドブック",hint:"アイコンをタップすると詳細をご確認いただけます。",emg:"緊急連絡先",call:"電話する",thanks:"快適で素敵なご滞在になりますように。",copy:"コピー",copied:"完了",toast:"クリップボードにコピーしました。",qr:"カメラでQRコードをスキャンすると自動で接続されます。",done:"完了",loading:"GitHub から祭情報を読み込み中...",fallback:"GitHub ファイルを読み込めなかったため初期表示中です。"}
     };
 
     const ITEMS = [
@@ -338,44 +356,8 @@
       {
         num:"05",icon:"festival",feat:1,
         label:{kr:"부산 축제",en:"Festivals",cn:"釜山庆典",tw:"釜山慶典",jp:"釜山祭り"},
-        title:{kr:"부산 시즌별 대표 축제",en:"Busan Seasonal Festivals",cn:"釜山季节代表庆典",tw:"釜山季節代表慶典",jp:"釜山シーズン別フェスティバル"},
-        d:{
-          type:"festival",
-          intro:{kr:"서면역 기준 지하철·버스로 이동하기 좋은 부산 대표 축제 안내입니다. 정확한 일정과 기상 변동은 방문 전 공식 페이지에서 확인해 주세요.",en:"Signature Busan festivals accessible by metro or bus from Seomyeon. Please check official schedules and weather updates before heading out.",cn:"从西面站搭乘地铁或公交即可前往的釜山代表庆典。出行前请在官方页面确认具体日期与天气调整。",tw:"從西面站搭乘捷運或公車即可前往的釜山代表慶典。出發前請至官方頁面確認最新日期與天氣公告。",jp:"西面駅から地下鉄・バスでアクセスしやすい釜山の代表フェスティバルです。開催日程や天候による変更は公式案内をご確認ください。"},
-          list:{
-            kr:[
-              {season:"봄",name:"부산진꽃축제 · 낙동강유채꽃축제",area:"부산시민공원 · 대저생태공원",desc:"벚꽃과 유채꽃 시즌에 맞춰 열리는 봄철 대표 나들이 축제입니다."},
-              {season:"여름",name:"부산바다축제 · 해운대·광안리 해수욕장",area:"해운대 · 광안리 일대",desc:"해변 콘서트와 물놀이 프로그램이 열리는 여름 시즌 축제입니다."},
-              {season:"가을",name:"부산불꽃축제 · BIFF · 자갈치축제",area:"광안리 · 영화의전당 · 자갈치",desc:"가을 밤바다 불꽃쇼와 영화·해산물 문화가 어우러지는 대표 행사입니다."},
-              {season:"겨울",name:"해운대빛축제 · 크리스마스 트리문화축제",area:"해운대 · 남포동 일대",desc:"연말연시 도심과 해변을 수놓는 야간 조명·트리 축제입니다."}
-            ],
-            en:[
-              {season:"Spring",name:"Busanjin Flower & Nakdong Canola Festivals",area:"Busan Citizens Park · Daejeo",desc:"Seasonal spring outings featuring cherry blossoms and canola fields."},
-              {season:"Summer",name:"Busan Sea Festival",area:"Haeundae · Gwangalli",desc:"Beach concerts and summer water events along Busan's coastline."},
-              {season:"Autumn",name:"Busan Fireworks · BIFF · Jagalchi",area:"Gwangalli · Cinema Center · Jagalchi",desc:"Iconic autumn fireworks, film screenings, and seafood culture."},
-              {season:"Winter",name:"Haeundae Light & Nampo Tree Festivals",area:"Haeundae · Nampo-dong",desc:"Evening illuminations and holiday tree displays across the city."}
-            ],
-            cn:[
-              {season:"春季",name:"釜山镇花卉庆典 · 洛东江油菜花庆典",area:"釜山市民公园 · 大渚生态公园",desc:"结合樱花与油菜花季的春季代表踏青活动。"},
-              {season:"夏季",name:"釜山大海庆典",area:"海云台 · 广安里",desc:"汇集海滩演出与亲水体验的夏季庆典。"},
-              {season:"秋季",name:"釜山烟花节 · BIFF · 札嘎其庆典",area:"广安里 · 电影殿堂 · 札嘎其",desc:"融合秋夜烟花、电影文化与海鲜美食的核心活动。"},
-              {season:"冬季",name:"海云台灯光节 · 南浦洞圣诞树庆典",area:"海云台 · 南浦洞",desc:"点亮冬夜海岸与商圈的灯光及圣诞树庆典。"}
-            ],
-            tw:[
-              {season:"春季",name:"釜山鎮花卉慶典 · 洛東江油菜花慶典",area:"釜山市民公園 · 大渚生態公園",desc:"結合櫻花與油菜花季的春季代表踏青活動。"},
-              {season:"夏季",name:"釜山大海慶典",area:"海雲台 · 廣安里",desc:"集結海灘演出與親水體驗的夏季慶典。"},
-              {season:"秋季",name:"釜山煙火節 · BIFF · 札嘎其慶典",area:"廣安里 · 電影殿堂 · 札嘎其",desc:"融合秋夜煙火、電影文化與海鮮美食的核心活動。"},
-              {season:"冬季",name:"海雲台燈光節 · 南浦洞聖誕樹慶典",area:"海雲台 · 南浦洞",desc:"點亮冬夜海岸與商圈的燈光及聖誕樹慶典。"}
-            ],
-            jp:[
-              {season:"春",name:"釜山鎮花祭り・洛東江菜の花祭り",area:"釜山市民公園・大渚生態公園",desc:"桜や菜の花シーズンに合わせて楽しめる春の定番イベントです。"},
-              {season:"夏",name:"釜山海祭り",area:"海雲台・広安里",desc:"ビーチライブやマリンイベントが楽しめる夏のフェスティバルです。"},
-              {season:"秋",name:"釜山花火祭り・BIFF・チャガルチ祭り",area:"広安里・映画の殿堂・チャガルチ",desc:"秋の夜空を彩る花火や映画・海鮮グルメが集まる代表行事です。"},
-              {season:"冬",name:"海雲台光の祭り・南浦洞ツリー祭り",area:"海雲台・南浦洞",desc:"イルミネーションやツリーが街を彩る冬のイベントです。"}
-            ]
-          },
-          btn:{kr:"부산 공식 축제 안내 보기 ↗",en:"Official Busan Festivals ↗",cn:"查看釜山官方庆典信息 ↗",tw:"查看釜山官方慶典資訊 ↗",jp:"釜山公式イベント情報へ ↗"}
-        }
+        title:{kr:"부산 축제 (GitHub 연동)",en:"Busan Festivals (GitHub)",cn:"釜山庆典 (GitHub)",tw:"釜山慶典 (GitHub)",jp:"釜山祭り (GitHub)"},
+        d:{type:"festival"}
       },
       {
         num:"06",icon:"ac",
@@ -564,12 +546,17 @@
 
     let lang = "kr", idx = -1, isOpen = false, toastTimer = null;
     let checked = [false, false, false, false];
+    let festivalCache = { status: "idle", format: FESTIVAL_FORMAT, data: null };
     try {
       const saved = JSON.parse(localStorage.getItem("laon_chk_v2"));
       if (Array.isArray(saved) && saved.length === 4) checked = saved;
     } catch (_) {}
 
     const $ = id => document.getElementById(id);
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
 
     function heroFallback(img) {
       const d = document.createElement("div");
@@ -612,6 +599,51 @@
       try { document.execCommand("copy"); } catch (_) {}
       ta.remove();
       cb();
+    }
+
+    async function loadFestivalFromGitHub() {
+      if (festivalCache.status === "loaded" || festivalCache.status === "loading") return;
+      festivalCache.status = "loading";
+      if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
+
+      try {
+        const res = await fetch(FESTIVAL_DATA_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (FESTIVAL_FORMAT === "json") {
+          festivalCache = { status: "loaded", format: "json", data: await res.json() };
+        } else {
+          festivalCache = { status: "loaded", format: FESTIVAL_FORMAT, data: await res.text() };
+        }
+      } catch (_) {
+        festivalCache = { status: "error", format: "json", data: DEFAULT_FESTIVALS };
+      }
+      if (isOpen && ITEMS[idx]?.d?.type === "festival") renderSheet();
+    }
+
+    function renderFestivalBody(t) {
+      if (festivalCache.status === "idle" || festivalCache.status === "loading") {
+        return '<div class="note">' + escapeHtml(t.loading) + '</div>';
+      }
+      if (festivalCache.format === "html") {
+        return '<iframe class="fest-frame" src="' + escapeHtml(FESTIVAL_DATA_URL) + '" loading="lazy"></iframe>';
+      }
+      if (festivalCache.format === "text") {
+        return '<div class="card"><p class="fest-desc">' + escapeHtml(festivalCache.data) + '</p></div>';
+      }
+
+      const raw = festivalCache.data;
+      const list = Array.isArray(raw) ? raw : (raw?.[lang] || raw?.kr || DEFAULT_FESTIVALS[lang] || DEFAULT_FESTIVALS.kr);
+      const notice = festivalCache.status === "error" ? '<div class="note">' + escapeHtml(t.fallback) + '</div>' : "";
+      const cards = list.map(f =>
+        '<div class="card">' +
+          '<div class="c-title"><span>' + escapeHtml(f.name || f.title || "") + '</span>' +
+          (f.season ? '<span class="tag-pill">' + escapeHtml(f.season) + '</span>' : "") + '</div>' +
+          (f.area ? '<div class="fest-meta">' + escapeHtml(f.area) + (f.period ? " · " + escapeHtml(f.period) : "") + '</div>' : "") +
+          '<p class="fest-desc">' + escapeHtml(f.desc || f.description || "") + '</p>' +
+          (f.image ? '<img class="fest-img" src="' + escapeHtml(f.image) + '" alt="' + escapeHtml(f.name || "") + '" loading="lazy" />' : "") +
+        '</div>'
+      ).join("");
+      return notice + cards;
     }
 
     const listSteps = (arr, org) =>
@@ -702,15 +734,8 @@
           listDots(d.highlights[lang]) +
           '<a href="' + RESTAURANT_APP_URL + '" target="_blank" rel="noopener noreferrer" class="action-btn">' + d.btn[lang] + '</a></div>';
       } else if (d.type === "festival") {
-        h = '<div class="note">' + d.intro[lang] + '</div>' +
-          d.list[lang].map(f =>
-            '<div class="card">' +
-              '<div class="c-title"><span>' + f.name + '</span><span class="tag-pill">' + f.season + '</span></div>' +
-              '<div class="fest-meta">' + f.area + '</div>' +
-              '<p class="fest-desc">' + f.desc + '</p>' +
-            '</div>'
-          ).join("") +
-          '<a href="' + BUSAN_FESTIVAL_URL + '" target="_blank" rel="noopener noreferrer" class="action-btn">' + d.btn[lang] + '</a>';
+        h = renderFestivalBody(t);
+        loadFestivalFromGitHub();
       }
       $("sheetBody").innerHTML = h;
       const qr = $("qrImg");
